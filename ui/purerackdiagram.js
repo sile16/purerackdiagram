@@ -485,6 +485,8 @@ $(function () {
     share_url = RackViewer.shareUrl(url, API_ENDPOINT, env);
     $('#share_url').empty().append($('<a target="_blank">').attr('href', share_url).text(share_url));
     $('#copy_share_url').prop('disabled', false);
+    $('#copy_status').stop(true, true).text('');
+    $('#share_note').prop('hidden', true);
 
     // Check if individual mode is requested before stripping it
     var individual_mode = url.includes("&individual");
@@ -510,6 +512,11 @@ $(function () {
         return;
       }
       delete diagram.image;
+
+      if (!diagram.ports || diagram.ports.length === 0) {
+        $('#share_note').text("This view has no ports, so the shared page will have no hover details. " +
+                              "Set Face to 'back' for port info.").prop('hidden', false);
+      }
 
       // Set the src and wait for the image to load
       $('#rack_diagram').off('load').on('load', function() {
@@ -541,13 +548,19 @@ $(function () {
 
   $("#copy_share_url").click(async function () {
     var btn = $(this);
+    var status = $('#copy_status');
     try {
       await navigator.clipboard.writeText(share_url);
-      btn.text("Copied!");
     } catch (e) {
       window.prompt("Copy this link:", share_url);
+      return;
     }
-    setTimeout(function () { btn.text("Copy Share Link"); }, 1500);
+    btn.removeClass('btn-pure-orange').addClass('btn-success').html('&#10003; Copied!');
+    status.stop(true, true).show().text('Link copied to clipboard');
+    setTimeout(function () {
+      btn.removeClass('btn-success').addClass('btn-pure-orange').text('Copy Share Link');
+      status.fadeOut(600, function () { status.text('').show(); });
+    }, 2500);
   });
 
   $("#display").click(function () {

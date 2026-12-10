@@ -66,7 +66,18 @@ var RackViewer = (function () {
 
     var w = img.naturalWidth;
     var h = img.naturalHeight;
-    var $tooltip = $("<div>").addClass("port-tooltip").appendTo("body");
+    // Core layout is set inline (not only in purerackdiagram.css) so hover
+    // still works if a browser is holding an older cached stylesheet.
+    var $tooltip = $("<div>").addClass("port-tooltip").css({
+      position: "absolute",
+      display: "none",
+      "background-color": "#fff",
+      border: "1px solid #333",
+      padding: "6px 8px",
+      "white-space": "pre-wrap",
+      "pointer-events": "none",
+      "z-index": 20
+    }).appendTo("body");
 
     ports.forEach(function (port) {
       if (!port.loc) {
@@ -76,6 +87,12 @@ var RackViewer = (function () {
       $("<div>")
         .addClass("port-hotspot")
         .css({
+          position: "absolute",
+          width: "20px",
+          height: "20px",
+          transform: "translate(-50%, -50%)",
+          cursor: "pointer",
+          "z-index": 10,
           left: (port.loc[0] / w * 100) + "%",
           top: (port.loc[1] / h * 100) + "%"
         })

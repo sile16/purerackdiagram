@@ -24,11 +24,11 @@
   <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
   <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
 
-  <script src="CONFIG.js"></script>
-  <script src="mfgui.js"></script>
-  <script src="rackviewer.js"></script>
-  <script src="purerackdiagram.js"></script>
-  <link rel="stylesheet" href="purerackdiagram.css">
+  <script src="CONFIG.js?v=20261210b"></script>
+  <script src="mfgui.js?v=20261210b"></script>
+  <script src="rackviewer.js?v=20261210b"></script>
+  <script src="purerackdiagram.js?v=20261210b"></script>
+  <link rel="stylesheet" href="purerackdiagram.css?v=20261210b">
 
 </head>
 <body>
@@ -699,7 +699,9 @@ Select the options, then click the Display button at the bottom to load the imag
       <div>
         <h5>Share link (customer viewer with port hover info):</h5>
         <div id="share_url" style="word-break: break-all;"></div>
-        <button id="copy_share_url" disabled>Copy Share Link</button>
+        <button id="copy_share_url" class="btn btn-pure-orange btn-sm" disabled>Copy Share Link</button>
+        <span id="copy_status" style="margin-left: 8px; font-weight: 600; color: #3c763d;"></span>
+        <div id="share_note" class="text-warning" style="margin-top: 4px;" hidden></div>
       </div>
       <br/>
       <button id="download_visio">Downlod Visio Stencil</button>

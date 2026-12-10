@@ -14,9 +14,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <script src="CONFIG.js"></script>
-  <script src="rackviewer.js"></script>
-  <link rel="stylesheet" href="purerackdiagram.css">
+  <script src="CONFIG.js?v=20261210b"></script>
+  <script src="rackviewer.js?v=20261210b"></script>
+  <link rel="stylesheet" href="purerackdiagram.css?v=20261210b">
   <style>
     :root {
       --pure-orange: #fa4616;
@@ -85,6 +85,7 @@
 
     <div class="toolbar">
       <span class="hint">Hover over a port to see its details.</span>
+      <a class="btn" id="flip_face" hidden></a>
       <a class="btn" id="dl_png" target="_blank" hidden>Download PNG</a>
       <a class="btn" id="dl_vssx" hidden>Download Visio Stencil</a>
     </div>
@@ -176,6 +177,16 @@
 
     renderSummary(params);
 
+    // Let the viewer flip between front and back of the same config.
+    var face = params.get("face");
+    if (face === "front" || face === "back") {
+      var flipped = new URLSearchParams(window.location.search);
+      flipped.set("face", face === "front" ? "back" : "front");
+      $("#flip_face").attr("href", "?" + flipped.toString())
+        .text(face === "front" ? "Show back view" : "Show front view")
+        .prop("hidden", false);
+    }
+
     var apiUrl = endpoint + params.toString();
     $("#dl_png").attr("href", apiUrl).prop("hidden", false);
     $("#dl_vssx").attr("href", apiUrl + "&vssx=True").prop("hidden", false);
@@ -207,7 +218,13 @@
       RackViewer.renderPorts($("#rack_wrapper"), this, diagram.ports);
     }).attr("src", src);
 
-    renderPortTable(diagram.ports);
+    if (diagram.ports && diagram.ports.length) {
+      renderPortTable(diagram.ports);
+    } else {
+      $(".toolbar .hint").text(face === "front"
+        ? "The front view has no ports. Use “Show back view” to see port details."
+        : "No port details are available for this view.");
+    }
   });
   </script>
 </body>
