@@ -135,3 +135,36 @@
   background-color: #e65100;
   border-color: #e65100;
 }
+/* Port hover hotspots over the rack image (builder + viewer) */
+.port-hotspot {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.port-hotspot:hover {
+  outline: 2px solid #ff6d00;
+  border-radius: 3px;
+}
+
+.port-tooltip {
+  position: absolute;
+  display: none;
+  background-color: #fff;
+  border: 1px solid #333;
+  border-radius: 3px;
+  padding: 6px 8px;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  pointer-events: none;
+  z-index: 20;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+#rack_diagram {
+  display: block;
+}

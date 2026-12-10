@@ -26,6 +26,7 @@
 
   <script src="CONFIG.js"></script>
   <script src="mfgui.js"></script>
+  <script src="rackviewer.js"></script>
   <script src="purerackdiagram.js"></script>
   <link rel="stylesheet" href="purerackdiagram.css">
 
@@ -695,6 +696,12 @@ Select the options, then click the Display button at the bottom to load the imag
         <h5>image link:</h5>
         <div id="img_url"></div>
       </div>
+      <div>
+        <h5>Share link (customer viewer with port hover info):</h5>
+        <div id="share_url" style="word-break: break-all;"></div>
+        <button id="copy_share_url" disabled>Copy Share Link</button>
+      </div>
+      <br/>
       <button id="download_visio">Downlod Visio Stencil</button>
       <div>
         <h5>Visio link:</h5>

@@ -1,6 +1,8 @@
 
 //global variable to store the vssx_url
 var vssx_url = "";
+//global variable to store the customer-facing viewer link
+var share_url = "";
 
 // Function to update API endpoint based on radio button selection
 function updateApiEndpoint() {
@@ -457,50 +459,6 @@ $(function () {
     return url;
   };
 
-  function createTooltipContent(port) {
-    const descriptions = {
-      name: "Name",
-      pci_card: "PCI Card",
-      pci_slot: "PCI Slot",
-      pci_slot_height: "PCI Slot Height",
-      default_card: "Default Card",
-      port_type: "Port Type",
-      services: "Services",
-      port_connector: "Port Connector",
-      port_speeds: "Port Speeds",
-      port_sfp_present: "Port SFP Present",
-      port_sfp_connector: "Port SFP Connector",
-      port_sfp_speed: "Port SFP Speed",
-      
-      //controller: "Controller",
-      symbol_name: "Symbol Name",
-      //symbol_shape: "Symbol Shape",
-      //symbol_color: "Symbol Color"
-      // Add any additional fields as needed
-    };
-  
-    let content = "";
-  
-    for (const key in descriptions) {
-      if (port.hasOwnProperty(key) && port[key] != null) {
-        let value = port[key];
-  
-        // Format array values
-        if (Array.isArray(value)) {
-          value = value.join(", ");
-        }
-  
-        // Format boolean values
-        if (typeof value === "boolean") {
-          value = value ? "Yes" : "No";
-        }
-  
-        content += `${descriptions[key]}: ${value}\n`;
-      }
-    }
-  
-    return content;
-  }
 
   async function get_url() {
     var active_tab_idx = $('#option-tabs').tabs( "option", "active" );
@@ -523,6 +481,11 @@ $(function () {
     $('#img_url').html('<a target="_blank" href="' + url + '">' + url + '</a>');
     $('#visio_url').html('<a target="_blank" href="' + visio_url + '">' + visio_url + '</a>');
 
+    var env = $('input[name="api-environment"]:checked').val();
+    share_url = RackViewer.shareUrl(url, API_ENDPOINT, env);
+    $('#share_url').empty().append($('<a target="_blank">').attr('href', share_url).text(share_url));
+    $('#copy_share_url').prop('disabled', false);
+
     // Check if individual mode is requested before stripping it
     var individual_mode = url.includes("&individual");
 
@@ -540,90 +503,17 @@ $(function () {
       $("#error-div").hide();
 
       var image_src_url = null;
-
-      if ( diagram.image_type == "png" ) {
-        const img_base64encoded = await fetch(`data:image/png;base64,${diagram.image}`);
-        const blob = await img_base64encoded.blob();
-        image_src_url = await URL.createObjectURL(blob);
-
-        delete diagram.image;
-      } else if (diagram.image_type == "link") {
-        image_src_url = diagram.image;
-      } else {
-        console.log("Unknown image type");
-        //exit the function
+      try {
+        image_src_url = await RackViewer.imageSrc(diagram);
+      } catch (e) {
+        console.log(e);
         return;
       }
-      
-      
+      delete diagram.image;
+
       // Set the src and wait for the image to load
       $('#rack_diagram').off('load').on('load', function() {
-        var parentElement = $('#rack_diagram_wrapper');
-
-          // Remove existing tooltips
-        $('.port-tooltip').remove();
-
-
-
-        // Get the natural and displayed size of the image
-        var naturalWidth = this.naturalWidth;
-        var naturalHeight = this.naturalHeight;
-        var displayedWidth = $(this).width();
-        var displayedHeight = $(this).height();
-
-        // Calculate the scale factors
-        var widthScaleFactor = displayedWidth / naturalWidth;
-        var heightScaleFactor = displayedHeight / naturalHeight;
-
-        diagram.ports.forEach(port => {
-          var scaledLeft = port.loc[0] * widthScaleFactor;
-          var scaledTop = port.loc[1] * heightScaleFactor;
-          var portSize = 20; // Example size, adjust as needed
-
-          // Adjust for centering
-          scaledLeft -= portSize / 2;
-          scaledTop -= portSize / 2;
-
-          var portElement = $('<div>').css({
-            'position': 'absolute',
-            'left': scaledLeft + 'px',
-            'top': scaledTop + 'px',
-            'width': portSize + 'px',
-            'height': portSize + 'px',
-            //'background-color': 'red',
-            'cursor': 'pointer',
-            'z-index': 10
-          });
-
-          // Tooltip div
-          var tooltipContent = createTooltipContent(port);
-          var tooltip = $('<div>').addClass('port-tooltip').css({
-            'position': 'absolute',
-            'display': 'none', // Hidden by default
-            'background-color': 'white',
-            'border': '1px solid black',
-            'padding': '5px',
-            'z-index': 20,
-            'pointer-events': 'none', // Ignore mouse events
-            'white-space': 'pre-wrap'
-          }).text(tooltipContent);
-
-          $('body').append(tooltip); // Append tooltip to body to ensure it's not clipped
-
-          // Show tooltip on hover
-          // Show tooltip on hover
-          portElement.on('mouseenter', function(e) {
-            tooltip.css({
-              'top': (e.pageY + 10) + 'px', // Position below cursor
-              'left': (e.pageX + 10) + 'px',
-              'display': 'block'
-            });
-          }).on('mouseleave', function() {
-            tooltip.hide();
-          });
-
-          parentElement.append(portElement);
-        });
+        RackViewer.renderPorts($('#rack_diagram_wrapper'), this, diagram.ports);
 
         // If individual mode was selected, trigger download of individual components
         if (individual_mode) {
@@ -648,6 +538,17 @@ $(function () {
   
 
   
+
+  $("#copy_share_url").click(async function () {
+    var btn = $(this);
+    try {
+      await navigator.clipboard.writeText(share_url);
+      btn.text("Copied!");
+    } catch (e) {
+      window.prompt("Copy this link:", share_url);
+    }
+    setTimeout(function () { btn.text("Copy Share Link"); }, 1500);
+  });
 
   $("#display").click(function () {
     get_url();
