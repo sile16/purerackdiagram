@@ -138,8 +138,6 @@
 /* Port hover hotspots over the rack image (builder + viewer) */
 .port-hotspot {
   position: absolute;
-  width: 20px;
-  height: 20px;
   transform: translate(-50%, -50%);
   cursor: pointer;
   z-index: 10;

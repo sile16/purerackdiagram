@@ -22,6 +22,12 @@ var RackViewer = (function () {
 
   // Query params that only make sense to the viewer page, or that change the
   // API's response type, and so must never be forwarded to the API.
+  // Hotspot square size in screen pixels, shrunk per port when neighbours
+  // are close so targets never overlap (keeping HOTSPOT_GAP px between them).
+  var HOTSPOT_SIZE = 24;
+  var HOTSPOT_GAP = 2;
+  var MIN_HOTSPOT = 8;
+
   var VIEWER_ONLY_PARAMS = ["env", "json", "vssx", "individual"];
 
   function tooltipText(port) {
@@ -79,17 +85,40 @@ var RackViewer = (function () {
       "z-index": 20
     }).appendTo("body");
 
-    ports.forEach(function (port) {
-      if (!port.loc) {
+    ports = ports.filter(function (p) { return p.loc; });
+
+    // For each port, the distance to its nearest neighbour in natural image
+    // pixels (Chebyshev, since hotspots are squares). Two squares centred
+    // that far apart can't overlap while each is smaller than that distance.
+    var nearest = ports.map(function (a, i) {
+      var best = Infinity;
+      ports.forEach(function (b, j) {
+        if (i !== j) {
+          best = Math.min(best, Math.max(Math.abs(a.loc[0] - b.loc[0]), Math.abs(a.loc[1] - b.loc[1])));
+        }
+      });
+      return best;
+    });
+
+    var $hotspots = [];
+
+    function sizeHotspots() {
+      var scale = img.clientWidth / w;
+      if (!scale) {
         return;
       }
+      $hotspots.forEach(function ($h, i) {
+        var size = Math.max(MIN_HOTSPOT, Math.min(HOTSPOT_SIZE, nearest[i] * scale - HOTSPOT_GAP));
+        $h.css({ width: size + "px", height: size + "px" });
+      });
+    }
+
+    ports.forEach(function (port) {
       var text = tooltipText(port);
-      $("<div>")
+      var $h = $("<div>")
         .addClass("port-hotspot")
         .css({
           position: "absolute",
-          width: "20px",
-          height: "20px",
           transform: "translate(-50%, -50%)",
           cursor: "pointer",
           "z-index": 10,
@@ -107,7 +136,17 @@ var RackViewer = (function () {
           $tooltip.hide();
         })
         .appendTo($wrapper);
+      $hotspots.push($h);
     });
+
+    sizeHotspots();
+    if (img._hotspotObserver) {
+      img._hotspotObserver.disconnect();
+    }
+    if (window.ResizeObserver) {
+      img._hotspotObserver = new ResizeObserver(sizeHotspots);
+      img._hotspotObserver.observe(img);
+    }
   }
 
   // Build a viewer.html link from an API URL produced by the builder UI.
