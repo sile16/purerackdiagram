@@ -42,3 +42,24 @@ source purerackdiagram_env_local/bin/activate && python test.py all --git-state 
 ## Notes
 - Always activate the local environment before running any Python commands
 - Use git state tracking for all test runs to maintain proper version control of test results
+
+## Web UI (`ui/`)
+
+- Static files served by GitHub Pages from `master` (no build step):
+  - `index.html` + `builder.js`: the builder
+  - `viewer.html`: the customer share viewer
+  - `urlbuilder.js`: API URL building
+  - `rackviewer.js`: shared hover and helpers
+  - `theme.css`: shared styles
+- Bump the `?v=` cache-buster on every local asset in both pages whenever JS or CSS changes. A test checks they all match.
+- UI tests need Node and Google Chrome. They never touch the network.
+
+```bash
+cd ui/tests && npm ci
+npm test                 # unit: URLs match the pre-revamp builder (golden/urls.json)
+npx playwright test      # e2e, API mocked from fixtures/
+LIVE=1 npx playwright test -g @live   # optional smoke test against the real API
+```
+
+- `golden/urls.json` records the URLs the pre-revamp builder produced. Don't regenerate it to make a failing test pass; a mismatch means the UI changed the API request.
+- See `docs/UI_REVAMP_REQUIREMENTS.md` for the design and test requirements.

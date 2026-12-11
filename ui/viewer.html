@@ -14,85 +14,45 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <script src="CONFIG.js?v=20261210c"></script>
-  <script src="rackviewer.js?v=20261210c"></script>
-  <link rel="stylesheet" href="purerackdiagram.css?v=20261210c">
+  <script src="CONFIG.js?v=20261211a"></script>
+  <script src="rackviewer.js?v=20261211a"></script>
+  <link rel="stylesheet" href="theme.css?v=20261211a">
   <style>
-    :root {
-      --pure-orange: #fa4616;
-      --ink: #1f1f1f;
-      --muted: #6b6b6b;
-      --line: #e3e3e3;
-      --bg: #f6f6f4;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--ink);
-      background: var(--bg);
-    }
-    header {
-      background: #fff;
-      border-bottom: 3px solid var(--pure-orange);
-      padding: 14px 24px;
-    }
-    header h1 { margin: 0; font-size: 20px; font-weight: 600; }
-    header .subtitle { margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .topbar .subtitle { color: #b8c1cf; font-size: 13px; }
     main { max-width: 1400px; margin: 0 auto; padding: 20px 24px 40px; }
-
-    .config { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-    .chip {
-      background: #fff; border: 1px solid var(--line); border-radius: 12px;
-      padding: 3px 10px; font-size: 12px;
-    }
-    .chip b { font-weight: 600; }
-
+    .config { margin-bottom: 14px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
-    .toolbar .hint { color: var(--muted); font-size: 13px; margin-right: auto; }
-    .btn {
-      display: inline-block; padding: 6px 14px; font-size: 13px; border-radius: 4px;
-      border: 1px solid var(--line); background: #fff; color: var(--ink);
-      text-decoration: none; cursor: pointer;
-    }
-    .btn:hover { border-color: var(--pure-orange); color: var(--pure-orange); }
-
-    .card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
-    #rack_wrapper { position: relative; display: none; }
-    #rack_img { display: block; width: 100%; height: auto; }
-
+    .toolbar .hint-line { color: var(--muted); margin-right: auto; }
+    #rack_wrapper { display: none; }
     #status { padding: 40px; text-align: center; color: var(--muted); }
-    #status.error { color: #b00020; text-align: left; white-space: pre-wrap; }
-
+    #status.error { text-align: left; }
     .disclaimer { margin-top: 12px; font-size: 12px; color: var(--muted); }
-
-    details { margin-top: 16px; }
-    summary { cursor: pointer; font-weight: 600; font-size: 14px; }
-    table { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 12px; }
-    th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { background: #fafafa; font-weight: 600; }
-    tbody tr:hover { background: #fff4ef; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Pure Storage Rack Diagram</h1>
-    <div class="subtitle" id="subtitle"></div>
+  <header class="topbar">
+    <span class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="#fff"><rect x="1" y="1.5" width="12" height="3" rx="1"/><rect x="1" y="5.5" width="12" height="3" rx="1"/><rect x="1" y="9.5" width="12" height="3" rx="1"/></svg>
+      </span>
+      Pure Storage Rack Diagram
+    </span>
+    <span class="subtitle" id="subtitle"></span>
   </header>
 
   <main>
-    <div class="config" id="config"></div>
+    <div class="chips config" id="config"></div>
 
     <div class="toolbar">
-      <span class="hint">Hover over a port to see its details.</span>
+      <span class="hint-line" id="port_hint">Hover over a port to see its details.</span>
       <a class="btn" id="flip_face" hidden></a>
       <a class="btn" id="dl_png" target="_blank" hidden>Download PNG</a>
       <a class="btn" id="dl_vssx" hidden>Download Visio Stencil</a>
     </div>
 
     <div class="card">
-      <div id="status">Loading diagram…</div>
-      <div id="rack_wrapper"><img id="rack_img" alt="Rack diagram"></div>
+      <div id="status" role="status">Loading diagram…</div>
+      <div id="rack_wrapper" class="rack-wrap"><img id="rack_img" alt="Rack diagram"></div>
     </div>
 
     <p class="disclaimer">
@@ -100,67 +60,35 @@
       confirm port and slot assignments with your Pure Storage team.
     </p>
 
-    <details id="port_details" hidden>
-      <summary>Port list (<span id="port_count">0</span>)</summary>
-      <table>
+    <details class="panel-details" id="port_details" hidden>
+      <summary><span>Port list (<span id="port_count">0</span>)</span></summary>
+      <div class="details-body"><table class="data">
         <thead><tr><th>Name</th><th>Slot</th><th>Card</th><th>Type</th><th>Connector</th><th>Speeds</th><th>Services</th></tr></thead>
         <tbody id="port_rows"></tbody>
-      </table>
+      </table></div>
     </details>
   </main>
 
   <script>
   "use strict";
 
-  // Params that are worth showing the customer as a summary of the config.
-  var SUMMARY_FIELDS = {
-    model: "Model", protocol: "Protocol", face: "View", chassis: "Chassis",
-    blades: "Blades", datapacks: "Data packs", csize: "Capacity",
-    dfm_size: "DFM size", dfm_count: "DFM count", addoncards: "Add-on cards"
-  };
-
   function setStatus(text, isError) {
-    $("#status").text(text).toggleClass("error", !!isError).show();
+    $("#status").text(text).toggleClass("alert error", !!isError).show();
     $("#rack_wrapper").hide();
   }
 
-  function cellText(v) {
-    if (v == null) return "";
-    if (Array.isArray(v)) return v.join(", ");
-    if (typeof v === "boolean") return v ? "Yes" : "No";
-    return String(v);
-  }
-
   function renderSummary(params) {
-    var $config = $("#config").empty();
-    Object.keys(SUMMARY_FIELDS).forEach(function (key) {
-      var v = params.get(key);
-      if (v) {
-        $("<span class='chip'>")
-          .append($("<b>").text(SUMMARY_FIELDS[key] + ": "))
-          .append(document.createTextNode(v))
-          .appendTo($config);
-      }
-    });
-    if (params.get("datapacksv2")) {
-      $("<span class='chip'>").append($("<b>").text("Data packs: ")).append("custom").appendTo($config);
-    }
-    var model = params.get("model") || (params.get("chassis") ? "FlashBlade" : "");
+    RackViewer.renderSummary(document.getElementById("config"), params);
+    var model = params.get("model");
     if (model) {
-      $("#subtitle").text(model.toUpperCase() + (params.get("face") ? " · " + params.get("face") : ""));
-      document.title = model.toUpperCase() + " · Pure Storage Rack Diagram";
+      var name = model === "fb" ? "FlashBlade Gen1" : model.toUpperCase();
+      $("#subtitle").text(name + (params.get("face") ? " · " + params.get("face") : ""));
+      document.title = name + " · Pure Storage Rack Diagram";
     }
   }
 
   function renderPortTable(ports) {
-    if (!ports || !ports.length) return;
-    var $rows = $("#port_rows").empty();
-    ports.forEach(function (p) {
-      var $tr = $("<tr>");
-      [p.name, p.pci_slot, p.pci_card, p.port_type, p.port_connector, p.port_speeds, p.services]
-        .forEach(function (v) { $("<td>").text(cellText(v)).appendTo($tr); });
-      $rows.append($tr);
-    });
+    RackViewer.renderPortTable(document.getElementById("port_rows"), ports);
     $("#port_count").text(ports.length);
     $("#port_details").prop("hidden", false);
   }
@@ -214,14 +142,14 @@
 
     $("#rack_img").off("load").on("load", function () {
       $("#status").hide();
-      $("#rack_wrapper").show();
+      $("#rack_wrapper").css("display", "block");
       RackViewer.renderPorts($("#rack_wrapper"), this, diagram.ports);
     }).attr("src", src);
 
     if (diagram.ports && diagram.ports.length) {
       renderPortTable(diagram.ports);
     } else {
-      $(".toolbar .hint").text(face === "front"
+      $("#port_hint").text(face === "front"
         ? "The front view has no ports. Use “Show back view” to see port details."
         : "No port details are available for this view.");
     }

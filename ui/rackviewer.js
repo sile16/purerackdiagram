@@ -162,7 +162,117 @@ var RackViewer = (function () {
     return new URL("viewer.html", window.location.href).href + "?" + params.toString();
   }
 
+  // Params worth showing as a one-line summary of a configuration.
+  var SUMMARY_FIELDS = {
+    model: "Model", protocol: "Protocol", face: "View", chassis: "Chassis",
+    blades: "Blades", no_of_blades: "Blades", datapacks: "Data packs", csize: "Capacity",
+    drive_size: "DFM size", no_of_drives_per_blade: "DFMs per blade", addoncards: "Add-on cards"
+  };
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /** Fill container with summary chips for a URLSearchParams of API params. */
+  function renderSummary(container, params) {
+    container.textContent = "";
+    function chip(label, value) {
+      var c = el("span", "chip");
+      c.appendChild(el("b", null, label + ": "));
+      c.appendChild(document.createTextNode(value));
+      container.appendChild(c);
+    }
+    Object.keys(SUMMARY_FIELDS).forEach(function (key) {
+      var v = params.get(key);
+      if (v) chip(SUMMARY_FIELDS[key], key === "model" && v === "fb" ? "FlashBlade Gen1" : v);
+    });
+    if (params.get("datapacksv2")) chip("Data packs", "custom");
+    if (params.get("bladesv2")) chip("Blades", "custom");
+  }
+
+  function cellText(v) {
+    if (v == null) return "";
+    if (Array.isArray(v)) return v.join(", ");
+    if (typeof v === "boolean") return v ? "Yes" : "No";
+    return String(v);
+  }
+
+  /** Fill a <tbody> with one row per port. */
+  function renderPortTable(tbody, ports) {
+    tbody.textContent = "";
+    (ports || []).forEach(function (p) {
+      var tr = el("tr");
+      [p.name, p.pci_slot, p.pci_card, p.port_type, p.port_connector, p.port_speeds, p.services]
+        .forEach(function (v) { tr.appendChild(el("td", null, cellText(v))); });
+      tbody.appendChild(tr);
+    });
+  }
+
+  /** Copy to the clipboard; if the browser blocks it, show the text to copy by hand. Resolves true when copied. */
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      window.prompt("Copy this link:", text);
+      return false;
+    }
+  }
+
+  /** Short notification at the bottom right. kind: "success" | "error" | "info". */
+  function toast(kind, text) {
+    var box = document.getElementById("toasts");
+    if (!box) {
+      box = el("div", "toasts");
+      box.id = "toasts";
+      box.setAttribute("aria-live", "polite");
+      document.body.appendChild(box);
+    }
+    var t = el("div", "toast " + kind, text);
+    t.setAttribute("role", kind === "error" ? "alert" : "status");
+    box.appendChild(t);
+    setTimeout(function () { t.remove(); }, kind === "error" ? 6000 : 3500);
+  }
+
+  /** Simple modal dialog; closes on Escape, backdrop click or the close button. */
+  function modal(title, body) {
+    var backdrop = el("div", "modal-backdrop");
+    var box = el("div", "modal");
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", title);
+    var head = el("div", "modal-head");
+    head.appendChild(el("h2", null, title));
+    var close = el("button", "btn small ghost", "Close");
+    close.type = "button";
+    head.appendChild(close);
+    box.appendChild(head);
+    box.appendChild(body);
+    backdrop.appendChild(box);
+    var opener = document.activeElement;
+    function done() {
+      document.removeEventListener("keydown", onKey);
+      backdrop.remove();
+      if (opener && opener.focus) opener.focus();
+    }
+    function onKey(e) { if (e.key === "Escape") done(); }
+    close.addEventListener("click", done);
+    backdrop.addEventListener("click", function (e) { if (e.target === backdrop) done(); });
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(backdrop);
+    close.focus();
+    return done;
+  }
+
   return {
+    renderSummary: renderSummary,
+    renderPortTable: renderPortTable,
+    copyText: copyText,
+    toast: toast,
+    modal: modal,
     tooltipText: tooltipText,
     imageSrc: imageSrc,
     renderPorts: renderPorts,

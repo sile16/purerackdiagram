@@ -12,7 +12,7 @@ import { STATES, FA_VISIBILITY_NAMES } from './states.mjs';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const root = resolve(process.argv[2] ?? join(here, '..', '..'));
-const PORT = 8799;
+const PORT = 47817;
 const server = await serve(PORT, root);
 const browser = await chromium.launch({ channel: 'chrome' });
 
@@ -25,7 +25,7 @@ async function capture(state) {
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.route('**/googletagmanager.com/**', (r) => r.fulfill({ body: '' }));
+  await page.route(/googletagmanager\.com/, (r) => r.fulfill({ body: '' }));
   // Every API call fails fast: we only need the URL the form builds, and an error
   // response stops "individual" mode from navigating away.
   await page.route('**/rackdiagram?**', (r) =>

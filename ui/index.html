@@ -2,739 +2,201 @@
 <html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-2747G5KNLT"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-2747G5KNLT');
-</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2747G5KNLT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-2747G5KNLT');
+  </script>
 
   <title>Pure Rack Diagram Builder</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@jsonurl/jsonurl@1.1.8"></script>
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
-  
+  <script src="CONFIG.js?v=20261211a"></script>
+  <script src="urlbuilder.js?v=20261211a"></script>
+  <script src="rackviewer.js?v=20261211a"></script>
+  <script src="builder.js?v=20261211a"></script>
+  <link rel="stylesheet" href="theme.css?v=20261211a">
+  <style>
+    html, body { height: 100%; }
+    .app {
+      display: grid;
+      grid-template-rows: 52px 1fr;
+      grid-template-columns: 380px 1fr;
+      grid-template-areas: 'top top' 'left main';
+      height: 100%;
+    }
+    .topbar { grid-area: top; }
+    .left {
+      grid-area: left;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: var(--panel-2);
+      border-right: 1px solid var(--border);
+    }
+    .left .panel-body { flex: 1; overflow: auto; padding: 12px 12px 4px; }
+    .left-footer {
+      padding: 10px 12px 12px;
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 12px -8px rgba(16, 24, 40, 0.18);
+    }
+    .left-footer .hint { margin-top: 6px; text-align: center; }
+    main { grid-area: main; overflow: auto; padding: 20px 24px 40px; min-width: 0; }
+    .main-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .main-head h1 { font-size: 18px; margin: 0; font-weight: 650; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .toolbar .hint-line { margin-right: auto; color: var(--muted); }
+    .toolbar .hint-line.warn { color: var(--warn); font-weight: 550; }
+    .stage { position: relative; min-height: 240px; }
+    .stage-empty { display: grid; place-items: center; min-height: 240px; text-align: center; color: var(--muted); }
+    .stage-empty h2 { font-size: 15px; color: var(--text); margin: 0 0 4px; }
+    .stage-loading {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.7);
+      z-index: 30;
+      border-radius: var(--radius);
+    }
+    .stage-loading .inner { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+    .disclaimer { margin-top: 10px; font-size: 12px; color: var(--muted); }
+    .link-row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 10px; }
+    .link-row .field-label { width: 84px; flex: none; padding-top: 4px; }
+    .link-row a { flex: 1; word-break: break-all; }
 
-  <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+    /* Add-on cards */
+    .card-picker { display: flex; flex-direction: column; gap: 2px; max-height: 210px; overflow: auto; border: 1px solid var(--border); border-radius: 6px; padding: 4px; }
+    .card-picker button {
+      display: flex; gap: 8px; align-items: baseline; text-align: left;
+      border: 0; background: none; padding: 4px 6px; border-radius: 4px; cursor: pointer; font-size: 12px;
+    }
+    .card-picker button:hover { background: var(--accent-soft); }
+    .card-picker button .plus { color: var(--accent); font-weight: 700; }
+    .card-picker button .card-text { display: flex; flex-direction: column; }
+    .card-picker button .sku { color: var(--muted); font-size: 11px; }
+    .added-cards { margin: 6px 0 2px; min-height: 24px; align-items: center; }
 
-  <script src="CONFIG.js?v=20261210c"></script>
-  <script src="mfgui.js?v=20261210c"></script>
-  <script src="rackviewer.js?v=20261210c"></script>
-  <script src="purerackdiagram.js?v=20261210c"></script>
-  <link rel="stylesheet" href="purerackdiagram.css?v=20261210c">
+    /* Advanced builders */
+    .builder-box { border: 1px dashed var(--border-strong); border-radius: 6px; padding: 10px; margin-bottom: 10px; background: var(--panel-2); }
+    .builder-group { margin-bottom: 8px; }
+    .builder-group h4 { margin: 0 0 4px; font-size: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .builder-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #fff; border: 1px solid var(--border); border-radius: 5px; padding: 4px 4px 4px 8px; margin-bottom: 4px; font-size: 12px;
+    }
+    .builder-empty { color: var(--faint); font-style: italic; font-size: 12px; margin: 0 0 4px; }
+    .checks { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
+    .checks label { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; }
+    .inline-check { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
 
+    @media (max-width: 900px) {
+      .app { display: block; height: auto; }
+      .left { border-right: 0; border-bottom: 1px solid var(--border); }
+      .left .panel-body { overflow: visible; }
+      .left-footer { position: sticky; bottom: 0; z-index: 5; }
+      main { overflow: visible; padding: 16px; }
+      .topbar { flex-wrap: wrap; height: auto; padding: 8px 12px; }
+    }
+  </style>
 </head>
 <body>
-  <div style="position: fixed; top: 10px; right: 10px;">
-    <label>
-      <input type="radio" name="api-environment" value="prod" checked>
-      Production
-    </label>
-    <label>
-      <input type="radio" name="api-environment" value="staging">
-      Staging
-    </label>
-  </div>
-  
-
-<h1>Pure Rack Diagram Builder</h1>
-<h4>Instructions:</h4>
-Select the options, then click the Display button at the bottom to load the image. </BR>
-
-</BR>
-<a href="https://sile16.github.io/purerackdiagram/">Some Examples and more info.</a>
-<p>Note: All SAS Data packs and shelves have changed label sizes.  They all include a decimal point to differntiate from DFMs  
-  Open the datapack list to see the new values.
-</p>
-<p> Please report any issues or feature requests <a href="https://github.com/sile16/purerackdiagram/issues">here.</a><br/></p>
-<p><a href="https://github.com/sile16/purerackdiagram/commits/master/">changelog</a></p>
-
-<div class="container">
-  <div class="row">
-    <div class="col-sm-6">
-      <h2>Option</h2>
-
-      <div id="option-tabs">
-        <ul>
-          <li><a href="#tabs-fa">FlashArray /X /XL /C /E /M</a></li>
-          <li><a href="#tabs-fb">FlashBlade Gen1</a></li>
-          <li><a href="#tabs-fbs">FlashBlade /S /E</a></li>
-        </ul>
-        <div id="tabs-fa">
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">model:</div>
-            <div class="col-xs-8 col-sm-8"><span data-tooltip="C & XL models now available" id="fa_option_model"></span></div>
-          </div>
-
-          <div id="csize" hidden="'true">
-            <div class="row">
-              <div class="col-xs-12 text-center">
-                <br/>
-                <p id="csize-message">C Size deprecated, not being updated, use datapacks field.</p>
-              </div>
-            </div>
-            
-            <div class="row">
-              
-              <div class="col-xs-4 col-sm-4 option_label">C Capacity:</div>
-              <div class="col-xs-8 col-sm-8"><span id="fa_option_csize"></span></div>
-
-            </div>
-          </div>
-          <br/>
-
-
-
-          <div class="row">
-            <div class="col-xs-8">
-              <button id="toggle-datapacks-v2" class="btn btn-pure-orange">Use Advanced Datapack Builder</button>
-            </div>
-            <div class="col-xs-4">
-              <label hidden="true">
-                <input type="checkbox" id="auto-update" checked> Auto-update image
-              </label>
-            </div>
-            <br/>
-            <br/>
-          </div>
-
-          <div id="datapacks-v2-section" style="display: none;">
-            <div class="row">
-              <div class="col-xs-12">
-                <h4>Advanced Datapack Configuration</h4>
-                
-              </div>
-            </div>
-
-            <div id="all-shelves-v2">
-              <div id="shelves-v2-container">
-                <!-- All shelves (including chassis) will be dynamically added here -->
-              </div>
-              
-              <div class="datapack-form" id="datapack-form">
-                <!-- Required Fields Box -->
-                <div style="border: 2px solid #337ab7; padding: 10px; margin-bottom: 10px; border-radius: 5px;">
-                  <h6 style="margin-top: 0; color: #337ab7;"><strong>Required Fields</strong></h6>
-                  <div class="row">
-                    <div class="col-xs-6">
-                      <label for="fm-size">FM Size: <span style="color: red;">*</span></label>
-                      <input type="text" id="fm-size" class="form-control datalist-input" placeholder="e.g., 6 PB" list="fm-sizes">
-                      <datalist id="fm-sizes">
-                        <option value="750GB">
-                        <option value="1TB">
-                        <option value="1.1TB">
-                        <option value="2TB">
-                        <option value="2.2TB">
-                        <option value="9.1TB">
-                        <option value="18.3TB">
-                        <option value="37.5TB">
-                        <option value="75TB">
-                        <option value="150TB">
-                        <option value="1 PB">
-                        <option value="6 PB">
-                        <option value="Blank">
-                      </datalist>
-                    </div>
-                    <div class="col-xs-6">
-                      <label for="fm-count">FM Count: <span style="color: red;">*</span></label>
-                      <input type="number" id="fm-count" class="form-control" value="10" min="1">
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Optional Fields Box -->
-                <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; border-radius: 5px;">
-                  <h6 style="margin-top: 0; color: #666;"><strong>Optional Fields</strong></h6>
-                  <div class="row">
-                    <div class="col-xs-4">
-                      <label for="dp-label">DP Label:</label>
-                      <input type="text" id="dp-label" class="form-control" placeholder="Auto-generated if empty">
-                    </div>
-                    <div class="col-xs-4">
-                      <label for="fm-type">FM Type:</label>
-                      <select id="fm-type" class="form-control">
-                        <option value="">Auto-detect</option>
-                        <option value="nvme">nvme</option>
-                        <option value="nvme-qlc">nvme-qlc</option>
-                        <option value="scm">scm</option>
-                        <option value="blank">blank</option>
-                      </select>
-                    </div>
-                    <div class="col-xs-4">
-                      <label for="first-slot">First Slot:</label>
-                      <input type="number" id="first-slot" class="form-control" placeholder="Auto-assigned">
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Action Buttons -->
-                <div class="row">
-                  <div class="col-xs-4">
-                    <label for="target-shelf">Add to:</label>
-                    <select id="target-shelf" class="form-control">
-                      <option value="0">Chassis</option>
-                    </select>
-                  </div>
-                  <div class="col-xs-4">
-                    <button id="add-datapack" class="btn btn-success btn-block">Add Datapack</button>
-                  </div>
-                  <div class="col-xs-4">
-                    <button id="add-shelf" class="btn btn-info btn-block">Add New Shelf</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-
-          <div class="row" id="datapacks">
-            <p style="font-size: 10px;">DP sizes > 18 need to be broken into 10/10 or 10/14 etc, DP chart 👀 </p>
-            <div class="col-xs-4 col-sm-4 option_label">datapacks:</div>
-            <div class="col-xs-8 col-sm-8"><span data-tooltip="In the format <dp>/<dp>-<dp>/<dp>-<dp>
-              Where the first two are the chassis and folloing shelves.  You can use 127 for wide DP, and 3 & 6
-              for SCM modules.  All models should be configurable." id="fa_option_datapacks"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <button id="datapack-chart-button" onclick="$('#datapack-tabs').toggle('hidden');console.log('hello')">Show/Hide Datapack Chart</button>
-          <br/>
-          <div id="datapack-chart" >
-            <!-- button to hide and show datapack-chart div-->
-            
-          <div id="datapack-tabs" hidden="true">
-            <ul>
-              <li><a href="#chassis-dp">Chassis DPs</a></li>
-              <li><a href="#shelf-dp">Shelf DPs</a></li>
-            </ul>
-            <div id="chassis-dp">
-              <!-- Gets filled in by the script, populated from the config.yaml -->
-            </div>
-            <div id="shelf-dp">
-              <!-- Gets filled in by the script, populated from the config.yaml -->
-            </div>
-          </div>
-          <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">face:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fa_option_face"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">chassis gen:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fa_option_chassis_gen"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row" id="fa_nl" hiddent="true">
-            <div class="col-xs-4 col-sm-4 option_label">No LOM:</div>
-            <div class="col-xs-8 col-sm-8"><span data-tooltip="No LOM - back image without LOM ports (eth0-3). Only applies to back face of x/c r5." id="fa_option_nl"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row" id="protocol" hidden="true">
-            <div class="col-xs-4 col-sm-4 option_label">protocol:</div>
-            <div class="col-xs-8 col-sm-8"><span data-tooltip="set protocol, eth or fc, default eth" id="fa_option_protocol"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">direction:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fa_option_direction"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row" id="fa_fm_label">
-            <div class="col-xs-4 col-sm-4 option_label">fm_label:</div>
-            <div class="col-xs-8 col-sm-8"><span data-tooltip="add a label for each FlashModule" id="fa_option_fm_label"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row" id="fa_dp_label">
-            <div class="col-xs-4 col-sm-4 option_label">dp_label:</div>
-            <div class="col-xs-8 col-sm-8"><span data-tooltip="add a label for each data pack" id="fa_option_dp_label"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          
-          <div class="row" id="fa_bezel">
-            <div class="col-xs-4 col-sm-4 option_label">bezel:</div>
-            <div class="col-xs-8 col-sm-8"><span data-tooltip="show bezel" id="fa_option_bezel"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-
-
-          <div class="row" id="ports" hidden="false">
-            <div class="col-xs-4 col-sm-4 option_label">ports:</div>
-            <div class="col-xs-8 col-sm-8"><span data-tooltip="Put icons on ports" id="fa_option_ports"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">Individual:</div>
-            <div class="col-xs-8 col-sm-8"><span data-tooltip="downloads each component individually" id="fa_option_individual"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row" id="fa_dc_power" hidden="true">
-            <div class="col-xs-4 col-sm-4 option_label">DC Power:</div>
-            <div class="col-xs-8 col-sm-8"><span data-tooltip="DC Power" id="fa_option_dc_power"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row" id="mezz" hidden="true">
-            <div class="col-xs-4 col-sm-4 option_label">mezz:</div>
-            <div class="col-xs-8 col-sm-8"><span data-tooltip="override default mezzaine cards" id="fa_option_mezz"></span></div>
-            <br/>
-            <br/>
-          </div>
-          <br/>
-
-          <div class="row" id="addoncards" hidden="true">
-            <p>Addoncards:</p>
-            
-            <div class="col" style="font-size: 10px;">
-              <p>
-                <span id='2fc' class="addon_card">
-                  <span class="glyphicon glyphicon-plus-sign"></span></span>
-                2 Port FC - FA-XCR4-CNTRL-FC32 2-Port
-              </p>
-              <p>
-                <span id='4fc' class="addon_card">
-                  <span class="glyphicon glyphicon-plus-sign"></span></span>
-                 4 Port FC - FA-XCR4-CNTRL-FC32 4-Port
-              </p>
-              <p>
-                <span id='2ethbaset' class="addon_card">
-                  <span class="glyphicon glyphicon-plus-sign"></span></span>
-                 2 Eth 10Gb 10GBaseT - FA-CNTRL-10GBaseT 2-Port 
-              </p>
-              <p>
-                <span id='2eth25' class="addon_card">
-                  <span class="glyphicon glyphicon-plus-sign"></span></span>
-                 2 Eth 10/25Gb Optical - FA-XCR4-25G-iSCSI/TCP 2-Port
-              </p>
-              <p>
-                <span id='2eth25roce' class="addon_card">
-                  <span class="glyphicon glyphicon-plus-sign"></span></span>
-                 2 Eth 10/25Gb Optical - FA-XCR4-25G-iSCSI/ROCE 2-Port
-              </p>
-              <p>
-                <span id='4eth25' class="addon_card">
-                  <span class="glyphicon glyphicon-plus-sign"></span></span>
-                 4 Eth 10/25Gb Optical - FA-25G-ETH/TCP 4-Port
-              </p>
-
-              <p>
-                <span id='4eth25roce' class="addon_card">
-                  <span class="glyphicon glyphicon-plus-sign"></span></span>
-                 4 Eth 10/25Gb Optical - FA-XCR4-25G-iSCSI/ROCE 4-Port
-              </p>
-              
-            
-              <p>
-                <span id='2eth40' class="addon_card">
-                  <span class="glyphicon glyphicon-plus-sign"></span></span>  
-                2 Eth 40Gb - FA-CNTRL-40G-iSCSI 2-Port
-              </p>
-              <p>
-                <span id='2eth100' class="addon_card">
-                  <span class="glyphicon glyphicon-plus-sign"></span></span>
-                2 Eth 100Gb - FA-100G-ETH/TCP 2-Port
-              </p>
-              <p>
-                <span id='2eth100roce' class="addon_card">
-                  <span class="glyphicon glyphicon-plus-sign"></span></span>
-                2 Eth 100Gb RoCE - FA-XCR4-100G-iSCSI/ROCE 2-Port
-              </p>
-              <p>
-                <span id='2eth200roce' class="addon_card">
-                  <span class="glyphicon glyphicon-plus-sign"></span></span>
-                2 Eth 200Gb RoCE - FA-XL-200G Ethernet/RoCE 2-Port CX7
-              </p>
-              <p>
-                <span id='sas' class="addon_card">
-                  <span class="glyphicon glyphicon-plus-sign"></span></span>
-                  Sas Expander - FA-XR2-SAS 4-Port HBA UPG
-              </p>
-
-              <span id="fa_option_addoncards" data-tooltip="Add cards in order to the default cards included with this model array."></span>
-            </div>
-            <br/>
-            <br/>
-          </div>
-          <br/>
-
-          
-          <div class="row" id="pci_dropdowns" hidden="true">
-            <p> Specific PCI Slot Override</p>
-            <div class="col-xs-4 col-sm-4 option_label">PCI:</div>
-            <div class="col-xs-8 col-sm-8" data-tooltip="This will override default cards and addon cards">
-              <span id="pci_select_0">0:</span><br/>
-              <span id="pci_select_1">1:</span><br/>
-              <span id="pci_select_2">2:</span><br/>
-              <span id="pci_select_3">3:</span><br/>
-              <span id="pci_select_4">4:</span><br/>
-              <span id="pci_select_5" hidden="true">5:</span><br/>
-              <span id="pci_select_6" hidden="true">6:</span><br/>
-              <span id="pci_select_7" hidden="true">7:</span><br/>
-              <span id="pci_select_8" hidden="true">8:</span><br/>
-            </div>
-            <br/>
-            <br/>
-          </div>
-          
-
-
-        </div>
-
-        <div id="tabs-fb">
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">model:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fb_option_model">FlashBlade (no other options)</span></div>
-            <br/>
-            <br/>
-          </div>
-          
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">chassis:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fb_option_chassis"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">face:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fb_option_face"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">blades:</div>
-            <div class="col-xs-8 col-sm-8">
-              <span id="fb_option_blades" data-tooltip="Blades in format <Size>:<Start Blade#>
-                                                        -<End Blade#>, blade # are 0-149. Example,
-                                                        1 Chassis of 17TB blades, and 1 chassis  52,
-                                                        would be 17:0-14,52:15-29"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">xfm:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fb_option_xfm"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">xfm_model:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fb_option_xfm_model"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">xfm_face:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fb_option_xfm_face"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">directon:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fb_option_direction"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">efm_model:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fb_option_efm"></span></div>
-            <br/>
-          </div>
-          <br/>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">ports:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fb_option_ports"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">Individual:</div>
-            <div class="col-xs-8 col-sm-8"><span data-tooltip="downloads each component individually" id="fb_option_individual"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-
-        </div>
-        <div id="tabs-fbs">
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">model:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fbs_option_model"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-
-          
-
-
-          <div class="row" id="blades">
-            <div class="col-xs-4 col-sm-4 option_label">blades:</div>
-            <div class="col-xs-8 col-sm-8">
-              <span id="fbs_option_blades" data-tooltip="Number of blades from 0-100"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-8">
-              <button id="toggle-blades-v2" class="btn btn-pure-orange">Use Advanced Blade Builder</button>
-            </div>
-            <div class="col-xs-4">
-              <label style="display: none;">
-                <input type="checkbox" id="auto-update-blades" checked> Auto-update image
-              </label>
-            </div>
-            <br/>
-            <br/>
-          </div>
-
-          <div id="blades-v2-section" style="display: none;">
-            <div class="row">
-              <div class="col-xs-12">
-                <h4>Advanced Blade Configuration</h4>
-                <p>Configure blades with detailed DFM specifications. Each chassis can have up to 10 blade slots.</p>
-              </div>
-            </div>
-
-            <div id="all-chassis-v2">
-              <div id="chassis-v2-container">
-                <!-- All chassis will be dynamically added here -->
-              </div>
-              
-              <div class="blade-form" id="blade-form">
-                <!-- Required Fields Box -->
-                <div style="border: 2px solid #337ab7; padding: 10px; margin-bottom: 10px; border-radius: 5px;">
-                  <h6 style="margin-top: 0; color: #337ab7;"><strong>Required Fields</strong></h6>
-                  <div class="row">
-                    <div class="col-xs-6">
-                      <label for="fm-size-blade">FM Size: <span style="color: red;">*</span></label>
-                      <input type="text" id="fm-size-blade" class="form-control datalist-input" placeholder="e.g., 24TB" list="fm-sizes-blade">
-                      <datalist id="fm-sizes-blade">
-                        <option value="24TB">
-                        <option value="37.5TB">
-                        <option value="48TB">
-                        <option value="75TB">
-                        <option value="150TB">
-                      </datalist>
-                    </div>
-                    <div class="col-xs-6">
-                      <label for="blade-count">Blade Count: <span style="color: red;">*</span></label>
-                      <input type="number" id="blade-count" class="form-control" value="1" min="1">
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Optional Fields Box -->
-                <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; border-radius: 5px;">
-                  <h6 style="margin-top: 0; color: #666;"><strong>Bay Selection & Options</strong></h6>
-                  <div class="row">
-                    <div class="col-xs-6">
-                      <label>FM Bays: <span style="color: red;">*</span></label>
-                      <div style="margin-top: 5px;">
-                        <label class="checkbox-inline">
-                          <input type="checkbox" id="bay-1" value="1"> Bay 1
-                        </label>
-                        <label class="checkbox-inline">
-                          <input type="checkbox" id="bay-2" value="2"> Bay 2
-                        </label>
-                        <label class="checkbox-inline">
-                          <input type="checkbox" id="bay-3" value="3"> Bay 3
-                        </label>
-                        <label class="checkbox-inline">
-                          <input type="checkbox" id="bay-4" value="4"> Bay 4
-                        </label>
-                      </div>
-                    </div>
-                    <div class="col-xs-6">
-                      <label for="first-slot-blade">First Slot:</label>
-                      <input type="number" id="first-slot-blade" class="form-control" value="1" min="1" max="10">
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Action Buttons -->
-                <div class="row">
-                  <div class="col-xs-4">
-                    <label for="target-chassis">Add to:</label>
-                    <select id="target-chassis" class="form-control">
-                      <option value="0">Chassis 0</option>
-                    </select>
-                  </div>
-                  <div class="col-xs-4">
-                    <button id="add-blade-config" class="btn btn-success btn-block">Add Blade Config</button>
-                  </div>
-                  <div class="col-xs-4">
-                    <button id="add-chassis" class="btn btn-info btn-block">Add New Chassis</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">dfm_size:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fbs_option_dfm_size"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">dfm_count:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fbs_option_dfm_count"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">face:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fbs_option_face"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">bezel:</div>
-            <div class="col-xs-8 col-sm-8"><span data-tooltip="show bezel" id="fbs_option_bezel"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">xfm:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fbs_option_xfm"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">xfm_model:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fbs_option_xfm_model"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">xfm_face:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fbs_option_xfm_face"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">directon:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fbs_option_direction"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">ports:</div>
-            <div class="col-xs-8 col-sm-8"><span id="fbs_option_ports"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-          <div class="row">
-            <div class="col-xs-4 col-sm-4 option_label">Individual:</div>
-            <div class="col-xs-8 col-sm-8"><span data-tooltip="downloads each component individually" id="fbs_option_individual"></span></div>
-            <br/>
-            <br/>
-          </div>
-
-        </div>
-      </div>
-      <br/>
-
-      <button id="display">Display</button>
-      <div>
-        <h5>image link:</h5>
-        <div id="img_url"></div>
-      </div>
-      <div>
-        <h5>Share link (customer viewer with port hover info):</h5>
-        <div id="share_url" style="word-break: break-all;"></div>
-        <button id="copy_share_url" class="btn btn-pure-orange btn-sm" disabled>Copy Share Link</button>
-        <span id="copy_status" style="margin-left: 8px; font-weight: 600; color: #3c763d;"></span>
-        <div id="share_note" class="text-warning" style="margin-top: 4px;" hidden></div>
-      </div>
-      <br/>
-      <button id="download_visio">Downlod Visio Stencil</button>
-      <div>
-        <h5>Visio link:</h5>
-        <div id="visio_url"></div>
-      </div>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="#fff"><rect x="1" y="1.5" width="12" height="3" rx="1"/><rect x="1" y="5.5" width="12" height="3" rx="1"/><rect x="1" y="9.5" width="12" height="3" rx="1"/></svg>
+      </span>
+      Pure Rack Diagram
+    </a>
+    <span class="spacer"></span>
+    <div class="seg" role="radiogroup" aria-label="API environment" id="env-seg">
+      <button type="button" role="radio" data-env="prod" aria-checked="true">Production</button>
+      <button type="button" role="radio" data-env="staging" aria-checked="false">Staging</button>
+    </div>
+    <a class="tb-link" href="https://sile16.github.io/purerackdiagram/" target="_blank" rel="noopener">Examples</a>
+    <a class="tb-link" href="https://github.com/sile16/purerackdiagram/commits/master/" target="_blank" rel="noopener">Changelog</a>
+    <a class="tb-link" href="https://github.com/sile16/purerackdiagram/issues" target="_blank" rel="noopener">Report an issue</a>
+  </header>
+
+  <aside class="left">
+    <div class="tabs" role="tablist" aria-label="Product" id="product-tabs">
+      <button type="button" class="tab" role="tab" data-tab="fa" id="tab-fa" aria-controls="panel-fa">FlashArray</button>
+      <button type="button" class="tab" role="tab" data-tab="fb" id="tab-fb" aria-controls="panel-fb">FlashBlade Gen1</button>
+      <button type="button" class="tab" role="tab" data-tab="fbs" id="tab-fbs" aria-controls="panel-fbs">FlashBlade //S //E</button>
+    </div>
+    <div class="panel-body">
+      <div role="tabpanel" id="panel-fa" aria-labelledby="tab-fa"></div>
+      <div role="tabpanel" id="panel-fb" aria-labelledby="tab-fb"></div>
+      <div role="tabpanel" id="panel-fbs" aria-labelledby="tab-fbs"></div>
+    </div>
+    <div class="left-footer">
+      <button type="button" class="btn primary block large" id="generate">Generate diagram</button>
+      <div class="hint">Configurations are not validated. <span class="kbd-hint"></span></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="main-head">
+      <h1>Rack diagram</h1>
+      <div class="chips" id="summary"></div>
     </div>
 
-    <div class="col-md-6">
-      <h2>Rack Diagram</h2>
-      <p> Configs are NOT validated as possible.  Invalid unsupported options can be displayed. Tip: Hover your mouse cursor over ports for port info. </p>
-      <br>
-      <div id='rack_diagram_wrapper' style="position: relative;">
-        <img id='rack_diagram' src="" alt="Rack Digram, please click on Display to show it" width="100%">
-      </div>
-      <br/>
-      <div id="error-div" hidden="true">
-      <h3>Error:</h3>
-      <pre id="error_msg"></pre>
-      </div>
+    <div class="toolbar" id="toolbar" hidden>
+      <span class="hint-line" id="port-hint">Hover over a port to see its details.</span>
+      <button type="button" class="btn primary" id="copy-share">Copy share link</button>
+      <a class="btn" id="open-viewer" target="_blank" rel="noopener">Open viewer</a>
+      <a class="btn" id="dl-png" target="_blank" rel="noopener">Download PNG</a>
+      <a class="btn" id="dl-vssx">Download Visio</a>
+      <a class="btn" id="dl-individual" hidden>Download components</a>
     </div>
 
-    <div class="col-md-6">
-      <h3>Image Info JSON:</h3>
-      <p> Note: Card port info added to older models (xr3 and below) may be inaccurate.</p>
-      <br/>
-      <pre id="img_info"></pre>
+    <div class="card">
+      <div class="stage" id="stage">
+        <div class="stage-empty" id="stage-empty">
+          <div>
+            <h2>No diagram yet</h2>
+            <div>Choose options on the left, then click <b>Generate diagram</b>.</div>
+          </div>
+        </div>
+        <div class="alert error" id="stage-error" role="alert" hidden></div>
+        <div class="rack-wrap" id="rack-wrap" hidden><img id="rack-img" alt="Rack diagram"></div>
+        <div class="stage-loading" id="stage-loading" hidden><div class="inner"><div class="spinner"></div>Generating diagram…</div></div>
+      </div>
     </div>
-    
-  </div>
+    <p class="disclaimer">Configurations are not validated: unsupported options can still be drawn. Port details for older models (//X R3 and earlier) may be inaccurate.</p>
 
+    <details class="panel-details" id="ports-details" hidden>
+      <summary><span>Port list (<span id="port-count">0</span>)</span></summary>
+      <div class="details-body">
+        <table class="data">
+          <thead><tr><th>Name</th><th>Slot</th><th>Card</th><th>Type</th><th>Connector</th><th>Speeds</th><th>Services</th></tr></thead>
+          <tbody id="port-rows"></tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="panel-details" id="links-details" hidden>
+      <summary>Links</summary>
+      <div class="details-body">
+        <div class="link-row"><span class="field-label">Image</span><a id="img_url" target="_blank" rel="noopener" class="mono"></a><button type="button" class="btn small" data-copy="img_url">Copy</button></div>
+        <div class="link-row"><span class="field-label">Visio</span><a id="visio_url" class="mono"></a><button type="button" class="btn small" data-copy="visio_url">Copy</button></div>
+        <div class="link-row"><span class="field-label">Share</span><a id="share_url" target="_blank" rel="noopener" class="mono"></a><button type="button" class="btn small" data-copy="share_url">Copy</button></div>
+      </div>
+    </details>
+
+    <details class="panel-details" id="json-details" hidden>
+      <summary>Image info (JSON)</summary>
+      <div class="details-body"><pre class="json" id="img_info"></pre></div>
+    </details>
+  </main>
 </div>
-
+<div class="toasts" id="toasts" aria-live="polite"></div>
 </body>
 </html>

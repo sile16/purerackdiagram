@@ -9,7 +9,10 @@
     "fixtures:update": "node fixtures/update.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@jsonurl/jsonurl": "1.1.8",
-    "@playwright/test": "1.66.0"
+    "@playwright/test": "1.66.0",
+    "jquery": "^3.3.1",
+    "js-yaml": "^4.1.0"
   }
 }
