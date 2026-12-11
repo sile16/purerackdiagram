@@ -59,6 +59,37 @@ var RackViewer = (function () {
     throw new Error("Unknown image type: " + diagram.image_type);
   }
 
+  /**
+   * GET an API JSON URL. Resolves to the parsed body (which may carry .error);
+   * rejects with a user-facing message when the service can't be reached or
+   * answers with something other than the diagram JSON (e.g. an API Gateway 504).
+   */
+  async function fetchDiagram(jsonUrl) {
+    var resp;
+    try {
+      resp = await fetch(jsonUrl);
+    } catch (e) {
+      throw new Error("Could not reach the diagram service. Check your connection and try again.");
+    }
+    var body = null;
+    try {
+      body = await resp.json();
+    } catch (e) {
+      // Not JSON: fall through to the status message below.
+    }
+    if (body && body.error) return body;
+    if (!resp.ok || !body) {
+      var detail = body && body.message ? ": " + body.message : "";
+      throw new Error("The diagram service returned an error (HTTP " + resp.status + ")" + detail + ". Try again in a moment.");
+    }
+    return body;
+  }
+
+  /** Free an image URL made by imageSrc once it is no longer shown. */
+  function releaseImageSrc(src) {
+    if (src && src.indexOf("blob:") === 0) URL.revokeObjectURL(src);
+  }
+
   // Place a hover hotspot over every port. Hotspots are positioned as a
   // percentage of the image's natural size so they stay aligned when the
   // page is resized or zoomed. $wrapper must be position: relative and
@@ -72,7 +103,7 @@ var RackViewer = (function () {
 
     var w = img.naturalWidth;
     var h = img.naturalHeight;
-    // Core layout is set inline (not only in purerackdiagram.css) so hover
+    // Core layout is set inline (not only in theme.css) so hover
     // still works if a browser is holding an older cached stylesheet.
     var $tooltip = $("<div>").addClass("port-tooltip").css({
       position: "absolute",
@@ -275,6 +306,8 @@ var RackViewer = (function () {
     modal: modal,
     tooltipText: tooltipText,
     imageSrc: imageSrc,
+    fetchDiagram: fetchDiagram,
+    releaseImageSrc: releaseImageSrc,
     renderPorts: renderPorts,
     shareUrl: shareUrl,
     VIEWER_ONLY_PARAMS: VIEWER_ONLY_PARAMS

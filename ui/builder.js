@@ -155,7 +155,27 @@
   function changed() {
     applyVisibility();
     renderSummary();
-    if (current) $id('generate').textContent = 'Update diagram';
+    syncStale();
+  }
+
+  /**
+   * The toolbar acts on the diagram on screen. Once the form (or environment)
+   * no longer matches it, disable the actions until the diagram is updated, so
+   * a download or share link can never be for a different config than shown.
+   */
+  function syncStale() {
+    if (!current) return;
+    var stale = UrlBuilder.apiUrl(API_ENDPOINT, state.tab, state[state.tab]) !== current.url;
+    $id('generate').textContent = 'Update diagram';
+    $id('toolbar').classList.toggle('stale', stale);
+    $id('copy-share').disabled = stale;
+    ['open-viewer', 'dl-png', 'dl-vssx', 'dl-individual'].forEach(function (id) {
+      var a = $id(id);
+      if (stale) a.setAttribute('aria-disabled', 'true'); else a.removeAttribute('aria-disabled');
+      a.tabIndex = stale ? -1 : 0;
+    });
+    $id('stale-hint').hidden = !stale;
+    $id('port-hint').hidden = stale;
   }
 
   // ---------- Field rendering ----------
@@ -598,7 +618,7 @@
     [].forEach.call($id('env-seg').children, function (b) {
       b.setAttribute('aria-checked', b.getAttribute('data-env') === env ? 'true' : 'false');
     });
-    if (current) $id('generate').textContent = 'Update diagram';
+    syncStale();
   }
 
   function renderSummary() {
@@ -627,7 +647,7 @@
     var individual = !!state[tab].individual;
 
     current = { url: url, share: shareUrl };
-    $id('generate').textContent = 'Update diagram';
+    syncStale();
     $id('stage-loading').hidden = false;
     $id('generate').disabled = true;
 
@@ -641,44 +661,44 @@
     $id('dl-individual').hidden = !individual;
     $id('links-details').hidden = false;
 
-    var diagram;
-    try {
-      var resp = await fetch(url.replace('&individual', '') + '&json=True');
-      diagram = await resp.json();
-    } catch (e) {
-      diagram = { error: 'Could not reach the diagram service. Check your connection and try again.\n' + e.message };
-    }
-    if (id !== requestId) return;
-
     function done() {
       $id('stage-loading').hidden = true;
       $id('generate').disabled = false;
     }
-
-    if (diagram.error) {
+    // Any failure: show it and clear everything that described the previous diagram.
+    function fail(message) {
       RackViewer.renderPorts($($id('rack-wrap')), $id('rack-img'), []);
-      setStage('error', diagram.error);
+      setStage('error', message);
       $id('toolbar').hidden = true;
       $id('ports-details').hidden = true;
       $id('json-details').hidden = true;
       done();
-      return;
     }
+
+    var diagram;
+    try {
+      diagram = await RackViewer.fetchDiagram(url.replace('&individual', '') + '&json=True');
+    } catch (e) {
+      diagram = { error: e.message };
+    }
+    if (id !== requestId) return;
+    if (diagram.error) { fail(diagram.error); return; }
 
     var src;
     try {
       src = await RackViewer.imageSrc(diagram);
     } catch (e) {
-      setStage('error', e.message);
-      done();
+      if (id === requestId) fail(e.message);
       return;
     }
     delete diagram.image;
-    if (id !== requestId) return;
+    if (id !== requestId) { RackViewer.releaseImageSrc(src); return; }
 
     var img = $id('rack-img');
+    var previous = img.getAttribute('src');
     img.onload = function () {
       if (id !== requestId) return;
+      if (previous && previous !== src) RackViewer.releaseImageSrc(previous);
       setStage('image');
       RackViewer.renderPorts($($id('rack-wrap')), img, diagram.ports);
       done();
@@ -686,8 +706,7 @@
     };
     img.onerror = function () {
       if (id !== requestId) return;
-      setStage('error', 'The diagram image could not be loaded.');
-      done();
+      fail('The diagram image could not be loaded.');
     };
     img.src = src;
 

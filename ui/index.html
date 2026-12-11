@@ -16,11 +16,11 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@jsonurl/jsonurl@1.1.8"></script>
-  <script src="CONFIG.js?v=20261211a"></script>
-  <script src="urlbuilder.js?v=20261211a"></script>
-  <script src="rackviewer.js?v=20261211a"></script>
-  <script src="builder.js?v=20261211a"></script>
-  <link rel="stylesheet" href="theme.css?v=20261211a">
+  <script src="CONFIG.js?v=20261211b"></script>
+  <script src="urlbuilder.js?v=20261211b"></script>
+  <script src="rackviewer.js?v=20261211b"></script>
+  <script src="builder.js?v=20261211b"></script>
+  <link rel="stylesheet" href="theme.css?v=20261211b">
   <style>
     html, body { height: 100%; }
     .app {
@@ -53,6 +53,7 @@
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
     .toolbar .hint-line { margin-right: auto; color: var(--muted); }
     .toolbar .hint-line.warn { color: var(--warn); font-weight: 550; }
+    .toolbar a[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
     .stage { position: relative; min-height: 240px; }
     .stage-empty { display: grid; place-items: center; min-height: 240px; text-align: center; color: var(--muted); }
     .stage-empty h2 { font-size: 15px; color: var(--text); margin: 0 0 4px; }
@@ -150,6 +151,7 @@
 
     <div class="toolbar" id="toolbar" hidden>
       <span class="hint-line" id="port-hint">Hover over a port to see its details.</span>
+      <span class="hint-line warn" id="stale-hint" hidden>Options changed. Update the diagram to share or download it.</span>
       <button type="button" class="btn primary" id="copy-share">Copy share link</button>
       <a class="btn" id="open-viewer" target="_blank" rel="noopener">Open viewer</a>
       <a class="btn" id="dl-png" target="_blank" rel="noopener">Download PNG</a>

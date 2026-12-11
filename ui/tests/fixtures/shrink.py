@@ -1,5 +1,6 @@
 """Shrink fixture PNGs to 256 colours at the same pixel size (port locations stay valid).
-Run after fixtures/update.mjs:  python ui/tests/fixtures/shrink.py"""
+Run after fixtures/update.mjs, from the repo root, in the project's local environment (has Pillow):
+    source purerackdiagram_env_local/bin/activate && python ui/tests/fixtures/shrink.py"""
 import base64, io, json, pathlib
 from PIL import Image
 
