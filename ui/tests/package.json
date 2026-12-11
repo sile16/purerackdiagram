@@ -1,0 +1,15 @@
+{
+  "name": "purerackdiagram-ui-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test unit/",
+    "e2e": "playwright test",
+    "golden:capture": "node golden/capture.mjs",
+    "fixtures:update": "node fixtures/update.mjs"
+  },
+  "devDependencies": {
+    "@jsonurl/jsonurl": "1.1.8",
+    "@playwright/test": "1.66.0"
+  }
+}

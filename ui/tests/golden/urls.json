@@ -1,0 +1,688 @@
+[
+  {
+    "name": "fa-defaults",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=front&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-x70r5-back-fc",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-x70r5-back-eth",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=eth&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-x70r4-front",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r4&protocol=fc&face=front&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-x70r4-back",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r4&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "addoncards",
+      "pci",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-x20r4b-back",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x20r4b&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "addoncards",
+      "pci",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-x90r3-back",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x90r3&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-xl170r5-front",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-xl170r5&protocol=fc&face=front&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-xl170r5-back",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-xl170r5&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "addoncards",
+      "pci",
+      "pci4",
+      "pci5",
+      "pci6",
+      "pci7",
+      "pci8"
+    ]
+  },
+  {
+    "name": "fa-xl130r5-front",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-xl130r5&protocol=fc&face=front&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-c50r5-back-csize",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-c50r5&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&csize=366",
+    "visible": [
+      "csize",
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-c70r5-front-csize",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-c70r5&protocol=fc&face=front&datapacks=366&fm_label=TRUE&dp_label=TRUE&csize=1154",
+    "visible": [
+      "csize",
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-c70r4-back",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-c70r4&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "csize",
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "addoncards",
+      "pci",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-Er1b-front",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-Er1b&protocol=fc&face=front&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-Er1b-back",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-Er1b&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-m70r2-back",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-m70r2&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-rx20-back",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-rx20&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-rc20-back",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-rc20&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-datapacks-text",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=front&datapacks=63/63-45/91&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-datapacks-empty",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=front&datapacks=&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-datapacksv2-empty",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=front&datapacksv2=((datapacks%3A()))&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-datapacksv2-2shelves",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=front&datapacksv2=((datapacks%3A((fm_size%3A75TB%2Cfm_count%3A10)%2C(fm_size%3A37.5TB%2Cfm_count%3A10%2Cdp_label%3A'375'%2Cfm_type%3Anvme-qlc%2Cfirst_slot%3A10)))%2C(datapacks%3A((fm_size%3A18.3TB%2Cfm_count%3A14))))&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-addoncards",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&addoncards=2fc,4eth25,2eth100roce",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-addoncards-all",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-xl170r5&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&addoncards=2fc,4fc,2ethbaset,2eth25,2eth25roce,4eth25,4eth25roce,2eth40,2eth100,2eth100roce,2eth200roce,sas",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "addoncards",
+      "pci",
+      "pci4",
+      "pci5",
+      "pci6",
+      "pci7",
+      "pci8"
+    ]
+  },
+  {
+    "name": "fa-pci-xl",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-xl170r5&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&pci0=4fc&pci4=2eth100&pci8=sas",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "addoncards",
+      "pci",
+      "pci4",
+      "pci5",
+      "pci6",
+      "pci7",
+      "pci8"
+    ]
+  },
+  {
+    "name": "fa-pci-r4",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r4&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&pci4=dca",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "addoncards",
+      "pci",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-pci-and-addon",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&addoncards=sas&pci1=blank",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-bezel",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=front&datapacks=366&bezel=TRUE&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-bezel-false",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=front&datapacks=366&bezel=FALSE&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-direction-up",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=front&datapacks=366&direction=up&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-direction-down",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=front&datapacks=366&direction=down&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-labels-off",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=front&datapacks=366&fm_label=FALSE&dp_label=FALSE",
+    "visible": [
+      "nl",
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-labels-default",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=front&datapacks=366",
+    "visible": [
+      "nl",
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-dc-true",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&dc_power=TRUE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-dc-1300",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&dc_power=1300",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-dc-2000",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&dc_power=2000",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-chassis-gen-1",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-c20&protocol=fc&face=front&datapacks=366&fm_label=TRUE&dp_label=TRUE&chassis_gen=1",
+    "visible": [
+      "csize",
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-chassis-gen-2",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=front&datapacks=366&fm_label=TRUE&dp_label=TRUE&chassis_gen=2",
+    "visible": [
+      "nl",
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fa-nl",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x20r5&protocol=eth&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&nl=TRUE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-nl-false",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&nl=FALSE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-mezz-smezz",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r3&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&mezz=smezz",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-mezz-emezz",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r3&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&mezz=emezz",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-ports",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&ports=TRUE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-ports-false",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&ports=FALSE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-individual",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fa-x70r5&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE&individual",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-staging",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/staging/rackdiagram-staging?model=fa-x70r5&protocol=fc&face=back&datapacks=366&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "protocol",
+      "ports",
+      "dc_power",
+      "mezz",
+      "addoncards",
+      "pci"
+    ]
+  },
+  {
+    "name": "fa-staging-datapacksv2",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/staging/rackdiagram-staging?model=fa-x70r5&protocol=fc&face=front&datapacksv2=((datapacks%3A((fm_size%3A37.5TB%2Cfm_count%3A10%2Cdp_label%3A'375'%2Cfm_type%3Anvme-qlc%2Cfirst_slot%3A10))))&fm_label=TRUE&dp_label=TRUE",
+    "visible": [
+      "nl",
+      "fm_label",
+      "dp_label",
+      "bezel",
+      "pci4"
+    ]
+  },
+  {
+    "name": "fb-defaults",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb&chassis=1&face=front&blades=17:0-14,52:15-129&direction=up"
+  },
+  {
+    "name": "fb-chassis3-back",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb&chassis=3&face=back&blades=17:0-14,52:15-29&direction=up"
+  },
+  {
+    "name": "fb-xfm",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb&chassis=2&face=back&blades=17:0-14,52:15-129&direction=up&xfm=TRUE&xfm_face=back&xfm_model=8400"
+  },
+  {
+    "name": "fb-xfm-bezel",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb&chassis=1&face=front&blades=17:0-14,52:15-129&direction=up&xfm=TRUE&xfm_face=bezel&xfm_model=3200e"
+  },
+  {
+    "name": "fb-xfm-false",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb&chassis=1&face=front&blades=17:0-14,52:15-129&direction=up&xfm=FALSE"
+  },
+  {
+    "name": "fb-efm310-down",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb&chassis=1&face=back&blades=17:0-14,52:15-129&direction=down&efm=efm310"
+  },
+  {
+    "name": "fb-efm110",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb&chassis=1&face=front&blades=17:0-14,52:15-129&direction=up&efm=efm110"
+  },
+  {
+    "name": "fb-ports",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb&chassis=1&face=back&blades=17:0-14,52:15-129&direction=up&ports=TRUE"
+  },
+  {
+    "name": "fb-individual",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb&chassis=1&face=front&blades=17:0-14,52:15-129&direction=up&individual"
+  },
+  {
+    "name": "fb-staging",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/staging/rackdiagram-staging?model=fb&chassis=10&face=front&blades=17:0-14,52:15-129&direction=up"
+  },
+  {
+    "name": "fbs-defaults",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-s200r2&face=front&no_of_blades=18&no_of_drives_per_blade=1&drive_size=24&bezel=FALSE"
+  },
+  {
+    "name": "fbs-s500r2-back",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-s500r2&face=back&no_of_blades=18&no_of_drives_per_blade=1&drive_size=24&bezel=FALSE"
+  },
+  {
+    "name": "fbs-s100r1-front",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-s100r1&face=front&no_of_blades=18&no_of_drives_per_blade=1&drive_size=24&bezel=FALSE"
+  },
+  {
+    "name": "fbs-er1-back",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-er1&face=back&no_of_blades=18&no_of_drives_per_blade=1&drive_size=24&bezel=FALSE"
+  },
+  {
+    "name": "fbs-s200r1-back",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-s200r1&face=back&no_of_blades=18&no_of_drives_per_blade=1&drive_size=24&bezel=FALSE"
+  },
+  {
+    "name": "fbs-s500r1-front",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-s500r1&face=front&no_of_blades=18&no_of_drives_per_blade=1&drive_size=24&bezel=FALSE"
+  },
+  {
+    "name": "fbs-er2-back",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-er2&face=back&no_of_blades=18&no_of_drives_per_blade=1&drive_size=24&bezel=FALSE"
+  },
+  {
+    "name": "fbs-e-front",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-e&face=front&no_of_blades=18&no_of_drives_per_blade=1&drive_size=24&bezel=FALSE"
+  },
+  {
+    "name": "fbs-blades-dfm",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-s200r2&face=front&no_of_blades=10&no_of_drives_per_blade=2&drive_size=48&bezel=FALSE"
+  },
+  {
+    "name": "fbs-dfm-37",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-s200r2&face=front&no_of_blades=18&no_of_drives_per_blade=4&drive_size=37.5&bezel=FALSE"
+  },
+  {
+    "name": "fbs-bezel",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-s200r2&face=front&no_of_blades=18&no_of_drives_per_blade=1&drive_size=24&bezel=TRUE"
+  },
+  {
+    "name": "fbs-xfm",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-s200r2&face=back&no_of_blades=18&no_of_drives_per_blade=1&drive_size=24&xfm=TRUE&xfm_face=front&bezel=FALSE&xfm_model=3200e"
+  },
+  {
+    "name": "fbs-direction-ports",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-s200r2&face=back&no_of_blades=18&no_of_drives_per_blade=1&drive_size=24&direction=up&bezel=FALSE&ports=TRUE"
+  },
+  {
+    "name": "fbs-individual",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-s200r2&face=front&no_of_blades=18&no_of_drives_per_blade=1&drive_size=24&bezel=FALSE&individual"
+  },
+  {
+    "name": "fbs-bladesv2-empty",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-s200r2&face=front&bladesv2=((gen%3A'1'%2Cblades%3A()))&no_of_drives_per_blade=1&drive_size=24&bezel=FALSE"
+  },
+  {
+    "name": "fbs-bladesv2-2chassis",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/default/rackdiagram?model=fb-s200r2&face=back&bladesv2=((gen%3A'1'%2Cblades%3A((bays%3A(1%2C2)%2Cfm_size%3A48TB%2Cblade_count%3A5%2Cfirst_slot%3A1%2Cblade_model%3Afb-s200r2)))%2C(gen%3A'1'%2Cblades%3A((bays%3A(1%2C2%2C3%2C4)%2Cfm_size%3A75TB%2Cblade_count%3A10%2Cfirst_slot%3A1%2Cblade_model%3Afb-s200r2)%2C(bays%3A(3)%2Cfm_size%3A24TB%2Cblade_count%3A2%2Cfirst_slot%3A9%2Cblade_model%3Afb-s200r2))))&no_of_drives_per_blade=1&drive_size=24&bezel=FALSE"
+  },
+  {
+    "name": "fbs-staging",
+    "url": "https://61fuj0h54e.execute-api.us-east-1.amazonaws.com/staging/rackdiagram-staging?model=fb-s500r2&face=front&no_of_blades=18&no_of_drives_per_blade=1&drive_size=24&bezel=FALSE"
+  }
+]
