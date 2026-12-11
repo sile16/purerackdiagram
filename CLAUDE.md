@@ -52,10 +52,10 @@ source purerackdiagram_env_local/bin/activate && python test.py all --git-state 
   - `rackviewer.js`: shared hover and helpers
   - `theme.css`: shared styles
 - Bump the `?v=` cache-buster on every local asset in both pages whenever JS or CSS changes. A test checks they all match.
-- UI tests need Node and Google Chrome. They never touch the network.
+- UI tests need Node. They never touch the network.
 
 ```bash
-cd ui/tests && npm ci
+cd ui/tests && npm ci && npx playwright install chromium   # once
 npm test                 # unit: URLs match the pre-revamp builder (golden/urls.json)
 npx playwright test      # e2e, API mocked from fixtures/
 LIVE=1 npx playwright test -g @live   # optional smoke test against the real API

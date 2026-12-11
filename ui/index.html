@@ -16,11 +16,11 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@jsonurl/jsonurl@1.1.8"></script>
-  <script src="CONFIG.js?v=20261211b"></script>
-  <script src="urlbuilder.js?v=20261211b"></script>
-  <script src="rackviewer.js?v=20261211b"></script>
-  <script src="builder.js?v=20261211b"></script>
-  <link rel="stylesheet" href="theme.css?v=20261211b">
+  <script src="CONFIG.js?v=20261211d"></script>
+  <script src="urlbuilder.js?v=20261211d"></script>
+  <script src="rackviewer.js?v=20261211d"></script>
+  <script src="builder.js?v=20261211d"></script>
+  <link rel="stylesheet" href="theme.css?v=20261211d">
   <style>
     html, body { height: 100%; }
     .app {
@@ -39,19 +39,13 @@
       background: var(--panel-2);
       border-right: 1px solid var(--border);
     }
-    .left .panel-body { flex: 1; overflow: auto; padding: 12px 12px 4px; }
-    .left-footer {
-      padding: 10px 12px 12px;
-      background: var(--panel);
-      border-top: 1px solid var(--border);
-      box-shadow: 0 -6px 12px -8px rgba(16, 24, 40, 0.18);
-    }
-    .left-footer .hint { margin-top: 6px; text-align: center; }
+    .left .panel-body { flex: 1; overflow: auto; padding: 12px 12px 12px; }
     main { grid-area: main; overflow: auto; padding: 20px 24px 40px; min-width: 0; }
     .main-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
     .main-head h1 { font-size: 18px; margin: 0; font-weight: 650; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
-    .toolbar .hint-line { margin-right: auto; color: var(--muted); }
+    .toolbar .toolbar-actions { display: contents; }
+    .toolbar .hint-line { margin-left: auto; color: var(--muted); }
     .toolbar .hint-line.warn { color: var(--warn); font-weight: 550; }
     .toolbar a[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
     .stage { position: relative; min-height: 240px; }
@@ -101,7 +95,6 @@
       .app { display: block; height: auto; }
       .left { border-right: 0; border-bottom: 1px solid var(--border); }
       .left .panel-body { overflow: visible; }
-      .left-footer { position: sticky; bottom: 0; z-index: 5; }
       main { overflow: visible; padding: 16px; }
       .topbar { flex-wrap: wrap; height: auto; padding: 8px 12px; }
     }
@@ -137,10 +130,6 @@
       <div role="tabpanel" id="panel-fb" aria-labelledby="tab-fb"></div>
       <div role="tabpanel" id="panel-fbs" aria-labelledby="tab-fbs"></div>
     </div>
-    <div class="left-footer">
-      <button type="button" class="btn primary block large" id="generate">Generate diagram</button>
-      <div class="hint">Configurations are not validated. <span class="kbd-hint"></span></div>
-    </div>
   </aside>
 
   <main>
@@ -149,14 +138,17 @@
       <div class="chips" id="summary"></div>
     </div>
 
-    <div class="toolbar" id="toolbar" hidden>
-      <span class="hint-line" id="port-hint">Hover over a port to see its details.</span>
+    <div class="toolbar" id="toolbar">
+      <button type="button" class="btn primary" id="generate">Generate diagram</button>
+      <span class="toolbar-actions" id="toolbar-actions" hidden>
+        <button type="button" class="btn" id="copy-share">Copy share link</button>
+        <a class="btn" id="open-viewer" target="_blank" rel="noopener">Open viewer</a>
+        <a class="btn" id="dl-png" target="_blank" rel="noopener">Download PNG</a>
+        <a class="btn" id="dl-vssx">Download Visio</a>
+        <a class="btn" id="dl-individual" hidden>Download components</a>
+      </span>
+      <span class="hint-line" id="port-hint" hidden>Hover over a port to see its details.</span>
       <span class="hint-line warn" id="stale-hint" hidden>Options changed. Update the diagram to share or download it.</span>
-      <button type="button" class="btn primary" id="copy-share">Copy share link</button>
-      <a class="btn" id="open-viewer" target="_blank" rel="noopener">Open viewer</a>
-      <a class="btn" id="dl-png" target="_blank" rel="noopener">Download PNG</a>
-      <a class="btn" id="dl-vssx">Download Visio</a>
-      <a class="btn" id="dl-individual" hidden>Download components</a>
     </div>
 
     <div class="card">
@@ -164,7 +156,7 @@
         <div class="stage-empty" id="stage-empty">
           <div>
             <h2>No diagram yet</h2>
-            <div>Choose options on the left, then click <b>Generate diagram</b>.</div>
+            <div>Choose options on the left, then click <b>Generate diagram</b> above.</div>
           </div>
         </div>
         <div class="alert error" id="stage-error" role="alert" hidden></div>

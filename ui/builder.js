@@ -47,7 +47,9 @@
     return {
       fa: [
         { title: 'System', fields: [
-          { key: 'model', label: 'Model', type: 'select', options: FA_OPTIONS.model },
+          { key: 'model', label: 'Model', type: 'family-select', options: FA_OPTIONS.model,
+            // Model picked when switching family, if the current one isn't in it.
+            preferred: { X: 'fa-x70r5', XL: 'fa-xl170r5', C: 'fa-c70r5', E: 'fa-Er1b', M: 'fa-m70r2' } },
           { key: 'csize', label: '//C capacity (deprecated)', type: 'select', options: [''].concat(FA_OPTIONS.csizes), labels: { '': 'Not set' },
             vis: 'csize', hint: 'Deprecated and no longer updated. Use data packs instead.' },
           { key: 'chassis_gen', label: 'Chassis generation', type: 'seg', options: FA_OPTIONS.chassis_gen, labels: { 1: 'Gen 1', 2: 'Gen 2' }, half: true },
@@ -175,7 +177,7 @@
       a.tabIndex = stale ? -1 : 0;
     });
     $id('stale-hint').hidden = !stale;
-    $id('port-hint').hidden = stale;
+    $id('port-hint').hidden = stale || $id('port-hint').classList.contains('no-ports');
   }
 
   // ---------- Field rendering ----------
@@ -229,7 +231,51 @@
     e.preventDefault();
   }
 
+  /**
+   * Family buttons (X, XL, C, E, M from the CONFIG.js group headers) plus a
+   * model select listing only that family. The family is a filter only; it is
+   * not sent to the API.
+   */
+  function familySelectEl(tab, f) {
+    var families = UrlBuilder.modelFamilies(f.options);
+    var family = UrlBuilder.familyOf(f.options, state[tab][f.key]) || families[0].name;
+    var id = tab + '-' + f.key;
+    var sel = h('select', { class: 'select', id: id });
+    var seg = h('div', { class: 'seg', role: 'radiogroup', 'aria-labelledby': id + '-family-label' });
+
+    function fill() {
+      var fam = families.filter(function (x) { return x.name === family; })[0];
+      sel.textContent = '';
+      fam.models.forEach(function (m) { sel.appendChild(h('option', { value: m, text: m })); });
+      sel.value = state[tab][f.key];
+      syncSeg(seg, family);
+    }
+    families.forEach(function (fam) {
+      seg.appendChild(h('button', { type: 'button', role: 'radio', 'data-value': fam.name, text: fam.name, title: fam.name + ' arrays',
+        onclick: function () {
+          family = fam.name;
+          if (fam.models.indexOf(state[tab][f.key]) === -1) {
+            var pick = f.preferred && f.preferred[fam.name];
+            state[tab][f.key] = fam.models.indexOf(pick) !== -1 ? pick : fam.models[0];
+          }
+          fill();
+          changed();
+        } }));
+    });
+    seg.addEventListener('keydown', segKeys);
+    sel.addEventListener('change', function () { state[tab][f.key] = sel.value; changed(); });
+    fill();
+
+    var frag = document.createDocumentFragment();
+    frag.appendChild(h('div', { class: 'field', 'data-field': tab + '.family' }, [
+      h('span', { class: 'field-label', id: id + '-family-label', text: 'Family' }), seg]));
+    frag.appendChild(h('div', { class: 'field', 'data-field': tab + '.' + f.key }, [
+      h('label', { class: 'field-label', for: id, text: f.label }), sel]));
+    return frag;
+  }
+
   function fieldEl(tab, f) {
+    if (f.type === 'family-select') return familySelectEl(tab, f);
     var id = tab + '-' + f.key;
     var labelId = id + '-label';
     var control;
@@ -669,7 +715,9 @@
     function fail(message) {
       RackViewer.renderPorts($($id('rack-wrap')), $id('rack-img'), []);
       setStage('error', message);
-      $id('toolbar').hidden = true;
+      $id('toolbar-actions').hidden = true;
+      $id('port-hint').classList.add('no-ports');
+      syncStale();
       $id('ports-details').hidden = true;
       $id('json-details').hidden = true;
       done();
@@ -711,12 +759,10 @@
     img.src = src;
 
     var ports = diagram.ports || [];
-    $id('toolbar').hidden = false;
-    var hint = $id('port-hint');
-    hint.classList.toggle('warn', !ports.length);
-    hint.textContent = ports.length
-      ? 'Hover over a port to see its details.'
-      : 'This view has no ports, so the share link has no port details. Set Face to Back for port info.';
+    $id('toolbar-actions').hidden = false;
+    // With no ports (front views) there is nothing to hover, so no hint.
+    $id('port-hint').classList.toggle('no-ports', !ports.length);
+    syncStale();
     RackViewer.renderPortTable($id('port-rows'), ports);
     $id('port-count').textContent = ports.length;
     $id('ports-details').hidden = !ports.length;
@@ -836,7 +882,7 @@
       });
     });
     var mac = /Mac|iPhone|iPad/.test(navigator.platform);
-    document.querySelector('.kbd-hint').textContent = (mac ? '⌘' : 'Ctrl') + '+Enter generates.';
+    $id('generate').title = 'Generate the diagram (' + (mac ? '⌘' : 'Ctrl') + '+Enter)';
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && (e.metaKey || e.ctrlKey) && !$id('generate').disabled) { e.preventDefault(); generate(); }
     });

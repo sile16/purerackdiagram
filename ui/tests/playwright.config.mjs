@@ -10,7 +10,9 @@ export default defineConfig({
   reporter: [['list']],
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
-    channel: process.env.PW_CHANNEL ?? 'chrome',
+    // Playwright's bundled Chromium (npx playwright install chromium). The system
+    // Chrome (PW_CHANNEL=chrome) sometimes fails to open a context in time on macOS.
+    channel: process.env.PW_CHANNEL || undefined,
     viewport: { width: 1400, height: 900 },
   },
   grepInvert: process.env.LIVE ? undefined : /@live/,

@@ -1,6 +1,11 @@
 // Drives the new builder through an abstract golden state (golden/states.mjs)
 // using its real controls, the way a user would.
 export async function setField(page, field, value) {
+  if (field === 'fa.model') {
+    // The model list only shows one family at a time: pick the family first.
+    const family = await page.evaluate((m) => UrlBuilder.familyOf(FA_OPTIONS.model, m), value);
+    await page.locator(`[data-field="fa.family"] [data-value="${family}"]`).click();
+  }
   const wrap = page.locator(`[data-field="${field}"]`);
   if (await wrap.locator('select').count()) return wrap.locator('select').selectOption(String(value));
   if (await wrap.locator('.seg').count()) return wrap.locator(`.seg [data-value="${value}"]`).click();

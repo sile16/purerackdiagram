@@ -27,7 +27,7 @@ test('back view: one hotspot per port, none overlapping at any width, tooltip on
   await mockApi(page);
   await openBuilder(page);
   await generateBack(page);
-  await expect(page.locator('#toolbar')).toBeVisible();
+  await expect(page.locator('#toolbar-actions')).toBeVisible();
   await expect(page.locator('#port-hint')).toHaveText('Hover over a port to see its details.');
   await expect(page.locator('#port-count')).toHaveText(String(back.ports.length));
 
@@ -67,13 +67,14 @@ test('hotspots stay centred on their ports after a resize', async ({ page }) => 
   }
 });
 
-test('front view: no hotspots and a warning that the share link has no port details', async ({ page }) => {
+test('front view: no hotspots, no hover hint and no port list', async ({ page }) => {
   await mockApi(page, () => FIXTURE.front);
   await openBuilder(page);
   await page.locator('#generate').click();
   await expect(page.locator('#rack-wrap')).toBeVisible();
   await expect(page.locator('.port-hotspot')).toHaveCount(0);
-  await expect(page.locator('#port-hint')).toContainText('This view has no ports');
+  await expect(page.locator('#port-hint')).toBeHidden();
+  await expect(page.locator('#copy-share')).toBeEnabled();
   await expect(page.locator('#ports-details')).toBeHidden();
 });
 
@@ -95,7 +96,7 @@ test('an API error replaces the previous diagram and its hotspots', async ({ pag
   await expect(page.locator('#stage-error')).toHaveText('Unknown model fa-nope');
   await expect(page.locator('#rack-wrap')).toBeHidden();
   await expect(page.locator('.port-hotspot')).toHaveCount(0);
-  await expect(page.locator('#toolbar')).toBeHidden();
+  await expect(page.locator('#toolbar-actions')).toBeHidden();
 });
 
 test.describe(() => {

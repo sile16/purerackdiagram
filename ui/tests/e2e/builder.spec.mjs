@@ -7,7 +7,7 @@ import { setField } from './drive.mjs';
 const imgUrl = (page) => page.locator('#img_url').textContent();
 async function generate(page) {
   await page.locator('#generate').click();
-  await expect(page.locator('#toolbar')).toBeVisible();
+  await expect(page.locator('#toolbar-actions')).toBeVisible();
 }
 
 test('on load the form already follows the visibility rules', async ({ page }) => {
@@ -16,6 +16,33 @@ test('on load the form already follows the visibility rules', async ({ page }) =
   await expect(page.locator('[data-vis="protocol"]')).toBeHidden();
   await expect(page.locator('[data-vis="nl"]')).toBeHidden();
   await expect(page.locator('[data-note="fa.Connectivity"]')).toBeVisible();
+});
+
+test('family buttons filter the model list and pick a sensible model', async ({ page }) => {
+  await mockApi(page);
+  await openBuilder(page);
+  const family = (f) => page.locator(`[data-field="fa.family"] [data-value="${f}"]`);
+  const model = page.locator('[data-field="fa.model"] select');
+  await expect(family('X')).toHaveAttribute('aria-checked', 'true');
+  await expect(model).toHaveValue('fa-x70r5');
+  expect(await model.locator('option').allTextContents()).toContain('fa-x90r4b');
+  expect(await model.locator('option').allTextContents()).not.toContain('fa-xl170r5');
+
+  await family('XL').click();
+  await expect(model).toHaveValue('fa-xl170r5');
+  expect(await model.locator('option').allTextContents()).toEqual(['fa-xl130r5', 'fa-xl170r5', 'fa-xl190r5', 'fa-xl130r1', 'fa-xl170r1']);
+  await expect(page.locator('[data-vis="csize"]')).toBeHidden();
+
+  await family('C').click();
+  await expect(model).toHaveValue('fa-c70r5');
+  await expect(page.locator('[data-vis="csize"]')).toBeVisible();
+  await model.selectOption('fa-c90r4');
+  await family('E').click();
+  await family('C').click();
+  await expect(model).toHaveValue('fa-c70r5');
+
+  await page.locator('#generate').click();
+  await expect(page.locator('#img_url')).toContainText('model=fa-c70r5&');
 });
 
 test('values of fields hidden by a face change are still sent, as in the old builder', async ({ page }) => {
@@ -125,6 +152,10 @@ test('the generate button says "Update diagram" once a diagram is shown', async 
   await mockApi(page);
   await openBuilder(page);
   await expect(page.locator('#generate')).toHaveText('Generate diagram');
+  // It sits in the toolbar above the diagram, before the share and download actions.
+  const gen = await page.locator('#generate').boundingBox();
+  expect(gen.y + gen.height).toBeLessThanOrEqual((await page.locator('#stage').boundingBox()).y);
+  await expect(page.locator('#toolbar > *').first()).toHaveId('generate');
   await generate(page);
   await expect(page.locator('#generate')).toHaveText('Update diagram');
 });

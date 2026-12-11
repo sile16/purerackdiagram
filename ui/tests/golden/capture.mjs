@@ -14,7 +14,7 @@ const here = fileURLToPath(new URL('.', import.meta.url));
 const root = resolve(process.argv[2] ?? join(here, '..', '..'));
 const PORT = 47817;
 const server = await serve(PORT, root);
-const browser = await chromium.launch({ channel: 'chrome' });
+const browser = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined });
 
 // Old-UI element ids for each FA visibility name.
 const VIS_IDS = { csize: 'csize', nl: 'fa_nl', protocol: 'protocol', fm_label: 'fa_fm_label', dp_label: 'fa_dp_label', bezel: 'fa_bezel',

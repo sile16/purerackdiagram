@@ -7,7 +7,7 @@ test('after the form changes, toolbar actions are disabled until the diagram is 
   await openBuilder(page);
   await setField(page, 'fa.face', 'back');
   await page.locator('#generate').click();
-  await expect(page.locator('#toolbar')).toBeVisible();
+  await expect(page.locator('#toolbar-actions')).toBeVisible();
   await expect(page.locator('#copy-share')).toBeEnabled();
 
   await setField(page, 'fa.model', 'fa-xl170r5');
@@ -53,7 +53,7 @@ test('a superseded request that fails late does not replace the newer diagram', 
   await page.waitForTimeout(300);
   await expect(page.locator('#stage-error')).toBeHidden();
   await expect(page.locator('#rack-wrap')).toBeVisible();
-  await expect(page.locator('#toolbar')).toBeVisible();
+  await expect(page.locator('#toolbar-actions')).toBeVisible();
 });
 
 test('an image that cannot be shown clears the previous toolbar and port list', async ({ page }) => {
@@ -66,7 +66,7 @@ test('an image that cannot be shown clears the previous toolbar and port list', 
   bad = true;
   await page.locator('#generate').click();
   await expect(page.locator('#stage-error')).toContainText('Unknown image type');
-  await expect(page.locator('#toolbar')).toBeHidden();
+  await expect(page.locator('#toolbar-actions')).toBeHidden();
   await expect(page.locator('#ports-details')).toBeHidden();
   await expect(page.locator('#json-details')).toBeHidden();
 });

@@ -30,3 +30,13 @@ test('free-text defaults match CONFIG.js', () => {
   assert.equal(UrlBuilder.defaults('fb').blades, ctx.FB_OPTIONS.blades);
   assert.equal(UrlBuilder.defaults('fbs').blades, ctx.FBS_OPTIONS.blades);
 });
+
+test('FlashArray models split into the X, XL, C, E and M families, none lost', () => {
+  const fams = UrlBuilder.modelFamilies(ctx.FA_OPTIONS.model);
+  assert.deepEqual(fams.map((f) => f.name), ['X', 'XL', 'C', 'E', 'M']);
+  const all = ctx.FA_OPTIONS.model.filter((m) => !UrlBuilder.isGroupHeader(m));
+  assert.deepEqual(fams.flatMap((f) => f.models), [...all]); // copy: CONFIG.js arrays come from another realm
+  assert.equal(UrlBuilder.familyOf(ctx.FA_OPTIONS.model, 'fa-xl170r5'), 'XL');
+  assert.equal(UrlBuilder.familyOf(ctx.FA_OPTIONS.model, 'fa-rc20'), 'C');
+  assert.equal(UrlBuilder.familyOf(ctx.FA_OPTIONS.model, 'fa-nope'), null);
+});

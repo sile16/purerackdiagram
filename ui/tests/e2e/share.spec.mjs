@@ -9,7 +9,7 @@ test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
 
 async function generate(page) {
   await page.locator('#generate').click();
-  await expect(page.locator('#toolbar')).toBeVisible();
+  await expect(page.locator('#toolbar-actions')).toBeVisible();
 }
 
 test('copy share link: viewer URL on the clipboard, visible confirmation, then reset', async ({ page, baseURL }) => {

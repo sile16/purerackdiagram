@@ -326,7 +326,7 @@ The Python suite (`python test.py all --git-state <hash>`) covers image generati
   - `unit/`: urlbuilder tests
   - `e2e/`: Playwright tests, offline: API, CDN scripts and analytics are all stubbed
 
-  Run them as in §6.7. Chrome is used through `channel: 'chrome'`, so no browser download is needed.
+  Run them as in §6.7. Tests use Playwright's bundled Chromium (`npx playwright install chromium`), because the system Chrome (`PW_CHANNEL=chrome`) sometimes failed to open a browser context in time.
 - Differences from the old builder, all intentional:
   - Group headers ("X Arrays:", "Current Sizes:") are option groups and can't be selected.
   - The FA form applies the visibility rules on page load. The old builder only applied them after the model or face changed.

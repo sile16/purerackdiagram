@@ -175,6 +175,27 @@ var UrlBuilder = (function () {
     return Object.keys(v).filter(function (k) { return v[k]; });
   }
 
+  /**
+   * Split a CONFIG.js model list into its families using the group headers
+   * ("X Arrays:" -> "X"). Returns [{ name, models: [...] }] in list order.
+   */
+  function modelFamilies(list) {
+    var families = [];
+    list.forEach(function (v) {
+      if (isGroupHeader(v)) families.push({ name: v.replace(/( Arrays)?:$/, ''), models: [] });
+      else if (families.length) families[families.length - 1].models.push(v);
+      else families.push({ name: '', models: [v] });
+    });
+    return families;
+  }
+
+  /** Name of the family a model belongs to, or null. */
+  function familyOf(list, model) {
+    var fams = modelFamilies(list);
+    for (var i = 0; i < fams.length; i++) if (fams[i].models.indexOf(model) !== -1) return fams[i].name;
+    return null;
+  }
+
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
 
   function defaults(tab) {
@@ -188,7 +209,9 @@ var UrlBuilder = (function () {
     visibleFields: visibleFields,
     isGroupHeader: isGroupHeader,
     emptyDatapacksV2: emptyDatapacksV2,
-    emptyBladesV2: emptyBladesV2
+    emptyBladesV2: emptyBladesV2,
+    modelFamilies: modelFamilies,
+    familyOf: familyOf
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   return api;
