@@ -195,7 +195,7 @@ var RackViewer = (function () {
 
   // Params worth showing as a one-line summary of a configuration.
   var SUMMARY_FIELDS = {
-    model: "Model", protocol: "Protocol", face: "View", chassis: "Chassis",
+    model: "Model", protocol: "Default cards", face: "View", chassis: "Chassis",
     blades: "Blades", no_of_blades: "Blades", datapacks: "Data packs", csize: "Capacity",
     drive_size: "DFM size", no_of_drives_per_blade: "DFMs per blade", addoncards: "Add-on cards"
   };

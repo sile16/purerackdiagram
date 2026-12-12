@@ -49,6 +49,7 @@ test('toolbar and link panel point at the API, Visio and viewer URLs', async ({ 
   await expect(page.locator('#visio_url')).toHaveText(api + '&vssx=True');
   await expect(page.locator('#open-viewer')).toHaveAttribute('href', `${baseURL}/viewer.html?model=fa-x70r5&protocol=fc&face=front&datapacks=366&fm_label=TRUE&dp_label=TRUE`);
   await expect(page.locator('#dl-individual')).toBeHidden();
+  await expect(page.locator('#cable-rack')).toHaveAttribute('href', 'https://sile16.github.io/cablediagram/#prd=' + encodeURIComponent(api));
 });
 
 test('staging: API calls, share link and viewer all use staging', async ({ page, context }) => {

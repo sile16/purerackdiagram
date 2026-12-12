@@ -13,7 +13,7 @@ test('after the form changes, toolbar actions are disabled until the diagram is 
   await setField(page, 'fa.model', 'fa-xl170r5');
   await expect(page.locator('#stale-hint')).toBeVisible();
   await expect(page.locator('#copy-share')).toBeDisabled();
-  for (const id of ['#dl-vssx', '#dl-png', '#open-viewer']) await expect(page.locator(id)).toHaveAttribute('aria-disabled', 'true');
+  for (const id of ['#dl-vssx', '#dl-png', '#open-viewer', '#cable-rack']) await expect(page.locator(id)).toHaveAttribute('aria-disabled', 'true');
 
   // Changing back to what is on screen re-enables them; so does updating.
   await setField(page, 'fa.model', 'fa-x70r5');

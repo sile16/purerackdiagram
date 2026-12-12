@@ -76,3 +76,6 @@ var FBS_OPTIONS = {
     xfm_model: ['', '3200e', '8400'],
     individual: ['', 'TRUE']
 };
+
+// Cable Diagram (sile16/cablediagram): "Cable this rack" opens the system there as #prd=<API URL>.
+CABLE_DIAGRAM_URL = "https://sile16.github.io/cablediagram/";

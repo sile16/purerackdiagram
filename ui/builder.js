@@ -66,7 +66,7 @@
           { key: 'ports', label: 'Port icons', type: 'seg', options: triad(FA_OPTIONS.ports), vis: 'ports', half: true }
         ] },
         { title: 'Connectivity', note: 'Set Face to Back to choose the protocol, cards and PCI slots.', fields: [
-          { key: 'protocol', label: 'Protocol', type: 'seg', options: FA_OPTIONS.protocol, vis: 'protocol' },
+          { key: 'protocol', label: 'Default cards', type: 'seg', options: FA_OPTIONS.protocol, vis: 'protocol' },
           { key: 'mezz', label: 'Mezzanine', type: 'seg', options: FA_OPTIONS.mezz, vis: 'mezz' },
           { key: 'dc_power', label: 'DC power', type: 'seg', options: FA_OPTIONS.dc_power, labels: { 1300: '1300 W', 2000: '2000 W' }, vis: 'dc_power' }
         ], custom: connectivityExtras },
@@ -171,7 +171,7 @@
     $id('generate').textContent = 'Update diagram';
     $id('toolbar').classList.toggle('stale', stale);
     $id('copy-share').disabled = stale;
-    ['open-viewer', 'dl-png', 'dl-vssx', 'dl-individual'].forEach(function (id) {
+    ['open-viewer', 'cable-rack', 'dl-png', 'dl-vssx', 'dl-individual'].forEach(function (id) {
       var a = $id(id);
       if (stale) a.setAttribute('aria-disabled', 'true'); else a.removeAttribute('aria-disabled');
       a.tabIndex = stale ? -1 : 0;
@@ -703,6 +703,9 @@
     $id('dl-png').href = url;
     $id('dl-vssx').href = url + '&vssx=True';
     $id('open-viewer').href = shareUrl;
+    // Cable Diagram reads the system from the production API only.
+    $id('cable-rack').href = CABLE_DIAGRAM_URL + '#prd=' + encodeURIComponent(url);
+    $id('cable-rack').hidden = state.env === 'staging';
     $id('dl-individual').href = url;
     $id('dl-individual').hidden = !individual;
     $id('links-details').hidden = false;
