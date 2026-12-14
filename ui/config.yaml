@@ -541,6 +541,18 @@ pci_config_lookup:
   - null
   - null
   - null
+  fa-rc50r3-eth:
+  - null
+  - null
+  - null
+  - null
+  - null
+  fa-rc50r3-fc:
+  - 4fc
+  - null
+  - null
+  - null
+  - null
   fa-rx20r3-eth:
   - null
   - null
@@ -5176,6 +5188,40 @@ png/pure_fa_rc_r3_front.png:
   size:
   - 2859
   - 781
+png/pure_fa_rc_r3_front_cg2.png:
+  fm_loc:
+  - *id055
+  - *id056
+  - *id057
+  - *id058
+  - *id059
+  - *id060
+  - *id061
+  - *id062
+  - *id063
+  - *id064
+  - *id065
+  - *id066
+  - *id067
+  - *id068
+  - *id069
+  - *id070
+  - *id071
+  - *id072
+  - *id073
+  - *id074
+  - *id075
+  - *id076
+  - *id077
+  - *id078
+  - *id079
+  - *id080
+  - *id081
+  - *id082
+  model_text_loc: *id083
+  size:
+  - 2859
+  - 781
 png/pure_fa_rc_r3b_front.png:
   fm_loc:
   - *id055
@@ -5206,7 +5252,67 @@ png/pure_fa_rc_r3b_front.png:
   - *id080
   - *id081
   - *id082
+png/pure_fa_rc_r3b_front_cg2.png:
+  fm_loc:
+  - *id055
+  - *id056
+  - *id057
+  - *id058
+  - *id059
+  - *id060
+  - *id061
+  - *id062
+  - *id063
+  - *id064
+  - *id065
+  - *id066
+  - *id067
+  - *id068
+  - *id069
+  - *id070
+  - *id071
+  - *id072
+  - *id073
+  - *id074
+  - *id075
+  - *id076
+  - *id077
+  - *id078
+  - *id079
+  - *id080
+  - *id081
+  - *id082
 png/pure_fa_rc_r3c_front.png:
+  fm_loc:
+  - *id055
+  - *id056
+  - *id057
+  - *id058
+  - *id059
+  - *id060
+  - *id061
+  - *id062
+  - *id063
+  - *id064
+  - *id065
+  - *id066
+  - *id067
+  - *id068
+  - *id069
+  - *id070
+  - *id071
+  - *id072
+  - *id073
+  - *id074
+  - *id075
+  - *id076
+  - *id077
+  - *id078
+  - *id079
+  - *id080
+  - *id081
+  - *id082
+png/pure_fa_rc_r3c_front_cg2.png:
   fm_loc:
   - *id055
   - *id056

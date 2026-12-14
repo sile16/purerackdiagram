@@ -262,7 +262,7 @@ class FAChassis():
 
             if c['release'] in [1] and c['generation'] in ['c', 'e'] or (
                 c['release'] >= 4 and c['generation'] in ['x', 'c']
-            ):
+            ) or c['generation'] == 'rc':
                 # check for the next generation chassis
                 if c['chassis_gen'] == '2':
                     chassis_gen = "_cg2"
@@ -526,7 +526,6 @@ class FAChassis():
             return
         
         if self.config["release"] == 3 and \
-            self.config["model_num"] == 20 and \
             ( self.config["generation"] in ['rc', 'rx'] ):
             return
 
@@ -562,6 +561,12 @@ class FAChassis():
         elif self.config['chassis_gen'] == '2':
             total_fm_count = 28
             rotate_after = 19
+
+        # RC50: gen 2 chassis has 28 bays but only bays 0-19 are customer usable,
+        # bays 20-27 always hold blanks.
+        usable_fm_count = total_fm_count
+        if self.config['generation'] == 'rc' and self.config['model_num'] == 50:
+            usable_fm_count = 20
         
 
         current_index = 0
@@ -607,7 +612,7 @@ class FAChassis():
                 the_range = list(range(current_index, current_index + num_modules))
                 current_index += num_modules
             else:
-                the_range = list(range(total_fm_count-num_modules, total_fm_count))
+                the_range = list(range(usable_fm_count-num_modules, usable_fm_count))
             
             #dp version2
             if dpv2_start_index != -1:
@@ -616,9 +621,9 @@ class FAChassis():
             
             first_fm = True # used store the first fm location
             for x in the_range:
-                if x >= total_fm_count:
+                if x >= usable_fm_count:
                     raise InvalidConfigurationException(
-                        f"Too many fm modules, check data pack sizes dont exceed chassis size of {total_fm_count}" )
+                        f"Too many fm modules, check data pack sizes dont exceed chassis size of {usable_fm_count}" )
                 if first_fm:
                     dp.append(fm_loc[x]) # dp[4] is the start location of the DP
                     dp.append(fm_loc[x]) # dp[5] is the end, but we just put this as initial, it will be updated later
@@ -731,7 +736,7 @@ class FAChassis():
             if c['release'] == 1:
                 text = "" #change to 
                 
-        elif (c['generation'] == 'c' or c['generation'] in ['rc', 'rx']) and c['model_num'] == 20:
+        elif c['generation'] in ['rc', 'rx'] or (c['generation'] == 'c' and c['model_num'] == 20):
             text = "{}{}".format(c['generation'].upper(),
                                     c['model_num'])
 
@@ -946,6 +951,14 @@ class FADiagram():
                         fh_order = [4, 1, 2, 3, 0]
                     else:
                         fh_order = [1, 2, 3, 0, 4]
+
+                elif config['generation'] == 'rc' and config['model_num'] == 50:
+                    # RC50: host cards go in slots 0-2, 4-port cards are not
+                    # supported in slot 2, slot 3 is reserved for the NDU kit.
+                    if card.startswith('4'):
+                        fh_order = [0, 1]
+                    else:
+                        fh_order = [0, 1, 2]
 
                 else:
                     fh_order = [2, 0, 1, 3]
@@ -1386,6 +1399,10 @@ class FADiagram():
 
                 # rx20 is gen 2 chassis by default
                 if config['generation'] == 'rx' and config['model_num'] == 20:
+                    config['chassis_gen'] = '2'
+
+                # rc50 only ships in the gen 2 chassis
+                if config['generation'] == 'rc' and config['model_num'] == 50:
                     config['chassis_gen'] = '2'
 
                 # all e is now default gen 2

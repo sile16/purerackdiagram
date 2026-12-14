@@ -15,7 +15,7 @@ var FA_OPTIONS = {
             'XL Arrays:', 'fa-xl130r5','fa-xl170r5', 'fa-xl190r5', 'fa-xl130r1', 'fa-xl170r1',
             'C Arrays:', 'fa-c50r5', 'fa-c70r5', 'fa-c90r5',
                          'fa-c70r4', 'fa-c90r4',
-                         'fa-rc20', 'fa-c20', 'fa-c50r4b', 'fa-c70r4b', 'fa-c90r4b',
+                         'fa-rc50', 'fa-rc20', 'fa-c20', 'fa-c50r4b', 'fa-c70r4b', 'fa-c90r4b',
                          'fa-c50r4', 'fa-c70r4', 'fa-c90r4',
                          'fa-c40r3', 'fa-c60r3',
                          'fa-c40r1', 'fa-c60r1',

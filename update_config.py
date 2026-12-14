@@ -45,6 +45,9 @@ def main():
             for gen in ['rc', 'rx']:
                 update_static_pci_loc(config, gen, rel, '')
                 update_static_model_loc(config, gen, rel, '', '')
+                if gen == 'rc':
+                    # RC50 ships in the gen 2 (28 bay) chassis
+                    update_static_model_loc(config, gen, rel, '', '_cg2')
                 update_static_mezz_loc(config, gen, rel, rev)
 
 
@@ -113,6 +116,10 @@ def static_global_config():
             # New RC 20
             "fa-rc20r3-fc": [None, None, None, None, None],
             "fa-rc20r3-eth": [None, None, None, None, None],
+
+            # New RC 50 (12/2026): iSCSI base uses LOM only; FC base adds a 4-port 32G FC card in slot 0
+            "fa-rc50r3-fc": ["4fc", None, None, None, None],
+            "fa-rc50r3-eth": [None, None, None, None, None],
 
             # New E R1
              "fa-er1b-fc": [ None, None, None, "2eth25", None],
@@ -723,9 +730,9 @@ def update_static_fm_loc(config):
                     config[key] = {}
                 config[key]['fm_loc'] = ch0_fm_loc.copy()
 
-                # RC is the same:
+                # RC is the same (gen 2 chassis for RC50):
                 if rel == 3:
-                    key = f'png/pure_fa_rc_r{rel}{rev}_front.png'
+                    key = f'png/pure_fa_rc_r{rel}{rev}_front{cg}.png'
                     if key not in config:
                         config[key] = {}
                     config[key]['fm_loc'] = ch0_fm_loc.copy()

@@ -769,6 +769,52 @@ more_tests = [
             "fm_label": "True",
         }
     },
+    # RC50: renewed X70R3 controllers in the gen 2 (28 bay) chassis; only bays 0-19 usable.
+    # FC base model ships a 4-port 32G FC card in slot 0; add-on cards go in slots 0-2.
+    {
+        "queryStringParameters": {
+            "model": "fa-rc50",
+            "face": "front",
+            "datapacks": "186/186",
+            "dp_label": "True",
+            "fm_label": "True",
+        }
+    },
+    {
+        "queryStringParameters": {
+            "model": "fa-rc50",
+            "face": "front",
+            "bezel": "True",
+            "datapacks": "450",
+        }
+    },
+    {
+        "queryStringParameters": {
+            "model": "fa-rc50",
+            "protocol": "eth",
+            "face": "back",
+            "datapacks": "148",
+            "addoncards": "2eth100,4eth25",
+            "ports": "True",
+        }
+    },
+    {
+        "queryStringParameters": {
+            "model": "fa-rc50",
+            "protocol": "fc",
+            "face": "back",
+            "datapacks": "148",
+            "addoncards": "4fc,2eth25",
+            "ports": "True",
+        }
+    },
+    {
+        "queryStringParameters": {
+            "model": "fa-rc50",
+            "face": "front",
+            "datapacks": "223/186", # 22 modules > 20 usable bays, should trigger friendly error
+        }
+    },
     # RX20: X-line variant of the RC20 (uses its own chassis images: pure_fa_rx_r3_*.png, not the rc ones; defaults to chassis_gen 2)
     {
         "queryStringParameters": {
